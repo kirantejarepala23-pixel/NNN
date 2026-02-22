@@ -699,4 +699,381 @@ export const destinations: Destination[] = [
     tips: ["Trek to Chembra Peak heart-shaped lake", "Visit Edakkal Caves early", "Stay at a treehouse resort"],
     image: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=800"
   },
+
+  // ══════════════════════════════════════
+  // NEW STATES — Completing All 28 States
+  // ══════════════════════════════════════
+
+  // ── Haryana ──
+  {
+    id: "kurukshetra",
+    name: "Kurukshetra",
+    state: "Haryana",
+    weatherCategory: "Hot",
+    budget: "Budget",
+    interests: ["Heritage"],
+    lat: 29.9695, lon: 76.8783,
+    description: "The land of the Mahabharata war, Kurukshetra is a sacred city steeped in mythology and ancient history.",
+    attractions: ["Brahma Sarovar", "Krishna Museum", "Jyotisar", "Sannihit Sarovar"],
+    cuisine: ["Bajra Roti", "Kadhi Pakora", "Churma", "Lassi"],
+    bestTime: "October to March",
+    tips: ["Visit during a solar eclipse for grand rituals", "Explore the Krishna Museum", "Try local Haryanvi dhabas"],
+    image: "https://images.unsplash.com/photo-1587474260584-136574528ed5?w=800"
+  },
+  {
+    id: "sultanpur-bird-sanctuary",
+    name: "Sultanpur",
+    state: "Haryana",
+    weatherCategory: "Moderate",
+    budget: "Budget",
+    interests: ["Nature"],
+    lat: 28.4689, lon: 76.8897,
+    description: "Sultanpur Bird Sanctuary near Gurugram is a haven for migratory birds and nature enthusiasts.",
+    attractions: ["Sultanpur Bird Sanctuary", "Observation Tower", "Nature Trails", "Migratory Bird Watching"],
+    cuisine: ["Bajra Khichdi", "Bathua Raita", "Malpua", "Lassi"],
+    bestTime: "October to March",
+    tips: ["Carry binoculars for bird watching", "Visit early morning for best sightings", "Best during winter migration season"],
+    image: "https://images.unsplash.com/photo-1470120449-1c3f6f5145ab?w=800"
+  },
+
+  // ── Jharkhand ──
+  {
+    id: "ranchi",
+    name: "Ranchi",
+    state: "Jharkhand",
+    weatherCategory: "Moderate",
+    budget: "Budget",
+    interests: ["Nature", "Adventure"],
+    lat: 23.3441, lon: 85.3096,
+    description: "The City of Waterfalls, Ranchi is surrounded by lush forests, cascading falls, and tribal heritage.",
+    attractions: ["Hundru Falls", "Jonha Falls", "Dassam Falls", "Rock Garden", "Tagore Hill"],
+    cuisine: ["Dhuska", "Litti Chokha", "Rugda", "Thekua"],
+    bestTime: "October to March",
+    tips: ["Visit Hundru Falls during monsoon for full flow", "Explore nearby Netarhat for sunrise", "Try authentic tribal cuisine"],
+    image: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800"
+  },
+  {
+    id: "netarhat",
+    name: "Netarhat",
+    state: "Jharkhand",
+    weatherCategory: "Cold",
+    budget: "Budget",
+    interests: ["Nature"],
+    lat: 23.4798, lon: 84.2651,
+    description: "Queen of Chotanagpur, Netarhat is a serene hill station known for stunning sunrises and dense forests.",
+    attractions: ["Netarhat Sunrise Point", "Magnolia Point", "Upper & Lower Ghagri Falls", "Koel View Point"],
+    cuisine: ["Dhuska", "Tribal Rice Beer", "Sattu Sharbat", "Arsa"],
+    bestTime: "October to March",
+    tips: ["Wake early for the legendary sunrise", "Carry warm clothes in winter", "Roads are winding — allow extra travel time"],
+    image: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800"
+  },
+
+  // ── Madhya Pradesh ──
+  {
+    id: "khajuraho",
+    name: "Khajuraho",
+    state: "Madhya Pradesh",
+    weatherCategory: "Hot",
+    budget: "Mid-Range",
+    interests: ["Heritage"],
+    lat: 24.8318, lon: 79.9199,
+    description: "Famous for its stunning group of Hindu and Jain temples with intricate erotic sculptures, a UNESCO World Heritage Site.",
+    attractions: ["Western Group of Temples", "Eastern Group of Temples", "Light & Sound Show", "Panna National Park"],
+    cuisine: ["Poha", "Bhutte ka Kees", "Dal Bafla", "Lavang Lata"],
+    bestTime: "October to March",
+    tips: ["Attend the light & sound show at night", "Hire a guide for temple history", "Day trip to Panna for tiger safari"],
+    image: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=800"
+  },
+  {
+    id: "bandhavgarh",
+    name: "Bandhavgarh",
+    state: "Madhya Pradesh",
+    weatherCategory: "Hot",
+    budget: "Mid-Range",
+    interests: ["Nature", "Adventure"],
+    lat: 23.7231, lon: 80.9718,
+    description: "One of India's premier tiger reserves, Bandhavgarh has the highest density of Royal Bengal Tigers in the world.",
+    attractions: ["Tiger Safari", "Bandhavgarh Fort", "Bamera Dam", "Tala Zone"],
+    cuisine: ["Poha Jalebi", "Bhutte ka Kees", "Dal Bafla", "Malpua"],
+    bestTime: "October to June",
+    tips: ["Book safari permits well in advance online", "Morning safaris have best tiger sightings", "Stay at Ahilya Fort for heritage luxury"],
+    image: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800"
+  },
+
+  // ── Gujarat ──
+  {
+    id: "rann-of-kutch",
+    name: "Rann of Kutch",
+    state: "Gujarat",
+    weatherCategory: "Hot",
+    budget: "Mid-Range",
+    interests: ["Nature", "Adventure", "Heritage"],
+    lat: 23.7337, lon: 69.8597,
+    description: "The white salt desert of Kutch transforms into a surreal moonlit landscape, best experienced during Rann Utsav festival.",
+    attractions: ["White Desert", "Rann Utsav", "Kala Dungar", "Handicraft Villages"],
+    cuisine: ["Dhokla", "Dabeli", "Fafda Jalebi", "Undhiyu"],
+    bestTime: "November to February",
+    tips: ["Visit during full moon for magical white desert views", "Attend Rann Utsav for cultural performances", "Book Tent City accommodation early"],
+    image: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=800"
+  },
+  {
+    id: "gir",
+    name: "Gir National Park",
+    state: "Gujarat",
+    weatherCategory: "Hot",
+    budget: "Mid-Range",
+    interests: ["Nature", "Adventure"],
+    lat: 21.1243, lon: 70.8242,
+    description: "The last refuge of the Asiatic Lion, Gir is India's premier wildlife sanctuary in the Saurashtra region.",
+    attractions: ["Lion Safari", "Kamleshwar Dam", "Crocodile Breeding Farm", "Devalia Safari Park"],
+    cuisine: ["Sev Usal", "Gathiya", "Kesar Mango", "Kathiyawadi Thali"],
+    bestTime: "December to March",
+    tips: ["Book safari permits online months ahead", "Morning safaris give best lion sightings", "Stay at The Fern Gir for luxury"],
+    image: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800"
+  },
+  {
+    id: "ahmedabad",
+    name: "Ahmedabad",
+    state: "Gujarat",
+    weatherCategory: "Hot",
+    budget: "Budget",
+    interests: ["Heritage", "Food"],
+    lat: 23.0225, lon: 72.5714,
+    description: "India's first UNESCO World Heritage City, Ahmedabad blends centuries of history with Gandhian legacy and vibrant street food.",
+    attractions: ["Sabarmati Ashram", "Adalaj Stepwell", "Sidi Saiyyed Mosque", "Kankaria Lake"],
+    cuisine: ["Dhokla", "Thepla", "Khandvi", "Fafda Jalebi"],
+    bestTime: "October to February",
+    tips: ["Take the heritage walk in the old city", "Visit Sabarmati Ashram at sunrise", "Try street food at Manek Chowk night market"],
+    image: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=800"
+  },
+  {
+    id: "statue-of-unity",
+    name: "Statue of Unity",
+    state: "Gujarat",
+    weatherCategory: "Hot",
+    budget: "Mid-Range",
+    interests: ["Heritage", "Nature"],
+    lat: 21.8380, lon: 73.7191,
+    description: "The world's tallest statue at 182 meters, the Statue of Unity honors Sardar Vallabhbhai Patel amidst the Narmada valley.",
+    attractions: ["Statue of Unity", "Valley of Flowers", "Sardar Sarovar Dam", "Cactus Garden"],
+    cuisine: ["Gujarati Thali", "Undhiyu", "Sev Tameta", "Shrikhand"],
+    bestTime: "October to March",
+    tips: ["Book viewing gallery tickets online in advance", "Attend the light & sound show at night", "Stay at Tent City Narmada"],
+    image: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=800"
+  },
+
+  // ── Chhattisgarh ──
+  {
+    id: "jagdalpur",
+    name: "Jagdalpur",
+    state: "Chhattisgarh",
+    weatherCategory: "Moderate",
+    budget: "Budget",
+    interests: ["Nature", "Heritage"],
+    lat: 19.0780, lon: 82.0206,
+    description: "Gateway to Bastar region, Jagdalpur is known for magnificent waterfalls, tribal culture, and dense forests.",
+    attractions: ["Chitrakote Falls", "Tirathgarh Falls", "Kanger Valley National Park", "Bastar Palace"],
+    cuisine: ["Chila", "Muthia", "Red Ant Chutney", "Faraa"],
+    bestTime: "October to March",
+    tips: ["Visit Chitrakote Falls — India's widest waterfall", "Explore tribal markets for unique crafts", "Carry insect repellent for forest visits"],
+    image: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800"
+  },
+
+  // ── Odisha ──
+  {
+    id: "puri",
+    name: "Puri",
+    state: "Odisha",
+    weatherCategory: "Coastal",
+    budget: "Budget",
+    interests: ["Heritage", "Food"],
+    lat: 19.8135, lon: 85.8312,
+    description: "One of the four sacred Char Dham sites, Puri is home to the legendary Jagannath Temple and beautiful beaches.",
+    attractions: ["Jagannath Temple", "Puri Beach", "Chilika Lake", "Konark Sun Temple"],
+    cuisine: ["Dalma", "Pakhala Bhata", "Chhena Poda", "Rasabali"],
+    bestTime: "October to March",
+    tips: ["Attend the Rath Yatra in June–July", "Day trip to Konark Sun Temple", "Try temple prasad — Mahaprasad"],
+    image: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=800"
+  },
+  {
+    id: "bhubaneswar",
+    name: "Bhubaneswar",
+    state: "Odisha",
+    weatherCategory: "Hot",
+    budget: "Budget",
+    interests: ["Heritage"],
+    lat: 20.2961, lon: 85.8245,
+    description: "The Temple City of India, Bhubaneswar has over 700 ancient temples showcasing Kalinga architecture.",
+    attractions: ["Lingaraj Temple", "Udayagiri & Khandagiri Caves", "Dhauli Peace Pagoda", "Mukteshwar Temple"],
+    cuisine: ["Chhena Poda", "Dalma", "Pakhala", "Chungdi Malai"],
+    bestTime: "October to March",
+    tips: ["Hire a guide for temple history", "Visit Dhauli for sunset views", "Try authentic Odia thali restaurants"],
+    image: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=800"
+  },
+
+  // ── Assam ──
+  {
+    id: "kaziranga",
+    name: "Kaziranga",
+    state: "Assam",
+    weatherCategory: "Moderate",
+    budget: "Mid-Range",
+    interests: ["Nature", "Adventure"],
+    lat: 26.5775, lon: 93.1711,
+    description: "A UNESCO World Heritage Site, Kaziranga is the last stronghold of the Indian one-horned rhinoceros.",
+    attractions: ["Rhino Safari", "Elephant Safari", "Jeep Safari", "Orchid Park"],
+    cuisine: ["Assamese Thali", "Masor Tenga", "Pitha", "Assam Tea"],
+    bestTime: "November to April",
+    tips: ["Book elephant safari in advance — limited slots", "Morning safaris have best wildlife sightings", "Stay at Diphlu River Lodge for luxury"],
+    image: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800"
+  },
+  {
+    id: "guwahati",
+    name: "Guwahati",
+    state: "Assam",
+    weatherCategory: "Moderate",
+    budget: "Budget",
+    interests: ["Heritage", "Food", "Nature"],
+    lat: 26.1445, lon: 91.7362,
+    description: "Gateway to Northeast India, Guwahati sits on the Brahmaputra and is home to the powerful Kamakhya Temple.",
+    attractions: ["Kamakhya Temple", "Umananda Island", "Pobitora Wildlife Sanctuary", "Assam State Museum"],
+    cuisine: ["Assamese Thali", "Pitha", "Khar", "Ou Tenga Maas"],
+    bestTime: "October to April",
+    tips: ["Visit Kamakhya Temple early to avoid crowds", "Take a ferry to Umananda Island", "Try fresh Assam tea at local stalls"],
+    image: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800"
+  },
+  {
+    id: "majuli",
+    name: "Majuli",
+    state: "Assam",
+    weatherCategory: "Moderate",
+    budget: "Budget",
+    interests: ["Nature", "Heritage"],
+    lat: 26.9500, lon: 94.1667,
+    description: "The world's largest river island, Majuli preserves ancient Vaishnavite monasteries (Satras) and unique Mishing tribal culture.",
+    attractions: ["Kamalabari Satra", "Auniati Satra", "Mask Making", "Mishing Villages"],
+    cuisine: ["Apong Rice Beer", "Pitha", "Fish Curry", "Bamboo Shoot Dishes"],
+    bestTime: "October to March",
+    tips: ["Take the ferry from Jorhat", "Visit Satra monasteries for mask-making demos", "Spend a night in a bamboo cottage"],
+    image: "https://images.unsplash.com/photo-1470120449-1c3f6f5145ab?w=800"
+  },
+
+  // ── Tripura ──
+  {
+    id: "agartala",
+    name: "Agartala",
+    state: "Tripura",
+    weatherCategory: "Moderate",
+    budget: "Budget",
+    interests: ["Heritage", "Nature"],
+    lat: 23.8315, lon: 91.2868,
+    description: "Capital of Tripura, Agartala showcases the elegant Ujjayanta Palace and rich tribal heritage of the northeast.",
+    attractions: ["Ujjayanta Palace", "Neermahal Water Palace", "Unakoti Rock Carvings", "Sepahijala Wildlife Sanctuary"],
+    cuisine: ["Mui Borok", "Chakhwi", "Wahan Mosdeng", "Bamboo Shoot Curry"],
+    bestTime: "October to March",
+    tips: ["Visit Neermahal — India's only water palace", "Explore Unakoti's ancient rock carvings", "Try authentic Tripuri tribal food"],
+    image: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800"
+  },
+
+  // ── Nagaland ──
+  {
+    id: "kohima",
+    name: "Kohima",
+    state: "Nagaland",
+    weatherCategory: "Cold",
+    budget: "Budget",
+    interests: ["Heritage", "Nature", "Food"],
+    lat: 25.6751, lon: 94.1086,
+    description: "Capital of Nagaland, Kohima is known for its WWII history, the famous Hornbill Festival, and vibrant Naga tribal culture.",
+    attractions: ["Kohima War Cemetery", "Hornbill Festival", "Dzukou Valley", "Naga Heritage Village"],
+    cuisine: ["Smoked Pork", "Bamboo Shoot Stew", "Axone Chutney", "Galho Rice Porridge"],
+    bestTime: "October to May (Hornbill Festival in December)",
+    tips: ["Visit in December for the Hornbill Festival", "Trek to Dzukou Valley for lilies", "Respect tribal customs and ask before photographing"],
+    image: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=800"
+  },
+
+  // ── Manipur ──
+  {
+    id: "imphal",
+    name: "Imphal",
+    state: "Manipur",
+    weatherCategory: "Moderate",
+    budget: "Budget",
+    interests: ["Heritage", "Nature"],
+    lat: 24.8170, lon: 93.9368,
+    description: "Capital of Manipur, Imphal is home to the world's only floating market and the beautiful Loktak Lake.",
+    attractions: ["Loktak Lake", "Ima Keithel (Women's Market)", "Kangla Fort", "Shree Govindajee Temple"],
+    cuisine: ["Eromba", "Kangshoi", "Chamthong", "Singju Salad"],
+    bestTime: "October to March",
+    tips: ["Visit Loktak Lake to see floating phumdis", "Explore Ima Keithel — world's largest women-run market", "Attend Sangai Festival in November"],
+    image: "https://images.unsplash.com/photo-1470120449-1c3f6f5145ab?w=800"
+  },
+
+  // ── Mizoram ──
+  {
+    id: "aizawl",
+    name: "Aizawl",
+    state: "Mizoram",
+    weatherCategory: "Cold",
+    budget: "Budget",
+    interests: ["Nature", "Heritage"],
+    lat: 23.7271, lon: 92.7176,
+    description: "Perched on a ridge, the capital of Mizoram offers stunning valley views, vibrant churches, and Mizo tribal culture.",
+    attractions: ["Durtlang Hills", "Solomon's Temple", "Mizoram State Museum", "Tam Dil Lake"],
+    cuisine: ["Bai", "Sawhchiar", "Koat Pitha", "Bamboo Shoot Fry"],
+    bestTime: "October to March",
+    tips: ["Explore the local Bara Bazaar for Mizo handicrafts", "Visit Tam Dil Lake for boating", "Attend Chapchar Kut festival in March"],
+    image: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=800"
+  },
+
+  // ── Arunachal Pradesh ──
+  {
+    id: "tawang",
+    name: "Tawang",
+    state: "Arunachal Pradesh",
+    weatherCategory: "Cold",
+    budget: "Mid-Range",
+    interests: ["Heritage", "Nature", "Adventure"],
+    lat: 27.5861, lon: 91.8594,
+    description: "Home to India's largest Buddhist monastery, Tawang sits high in the Himalayas with breathtaking mountain scenery.",
+    attractions: ["Tawang Monastery", "Sela Pass", "Madhuri Lake", "Tawang War Memorial"],
+    cuisine: ["Thukpa", "Momos", "Zan", "Butter Tea"],
+    bestTime: "March to October",
+    tips: ["Get Inner Line Permit before travel", "Acclimatize at Bomdila before ascending", "Visit the monastery early morning for prayers"],
+    image: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=800"
+  },
+
+  // ── Telangana (additional) ──
+  {
+    id: "warangal",
+    name: "Warangal",
+    state: "Telangana",
+    weatherCategory: "Hot",
+    budget: "Budget",
+    interests: ["Heritage"],
+    lat: 17.9784, lon: 79.5941,
+    description: "The ancient Kakatiya capital, Warangal boasts stunning temple gateways and the magnificent Ramappa Temple (UNESCO).",
+    attractions: ["Warangal Fort", "Thousand Pillar Temple", "Ramappa Temple", "Pakhal Lake"],
+    cuisine: ["Hyderabadi Biryani", "Sarva Pindi", "Sakinalu", "Jonna Rotte"],
+    bestTime: "October to February",
+    tips: ["Visit Ramappa Temple — a UNESCO site", "Explore the Kakatiya arch gateway", "Combine with Hyderabad trip"],
+    image: "https://images.unsplash.com/photo-1600112356915-089aea0f1b93?w=800"
+  },
+
+  // ── Andhra Pradesh (additional) ──
+  {
+    id: "araku-valley",
+    name: "Araku Valley",
+    state: "Andhra Pradesh",
+    weatherCategory: "Moderate",
+    budget: "Budget",
+    interests: ["Nature", "Food"],
+    lat: 18.3273, lon: 82.8762,
+    description: "A scenic hill station near Vizag, Araku Valley is famous for its coffee plantations, Borra Caves, and tribal culture.",
+    attractions: ["Borra Caves", "Coffee Plantations", "Tribal Museum", "Padmapuram Gardens"],
+    cuisine: ["Bamboo Chicken", "Araku Coffee", "Ragi Sankati", "Tribal Cuisine"],
+    bestTime: "October to March",
+    tips: ["Take the scenic train from Vizag", "Try authentic Araku coffee", "Visit Borra Caves early to avoid crowds"],
+    image: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800"
+  },
 ];
