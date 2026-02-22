@@ -46,11 +46,11 @@ const HeroSection = () => {
             </div>
 
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold font-display text-foreground leading-tight mb-6">
-              <span className="text-primary">Weather</span>Wise India
+              <span className="text-primary">Tour</span>Mate India
             </h1>
 
             <p className="text-lg md:text-xl font-body text-muted-foreground max-w-2xl mx-auto mb-8">
-              An intelligent travel decision-support system that integrates real-time weather, budget filtering, and cultural insights — covering 40+ destinations from small towns to metros.
+              An intelligent travel guide covering 200+ destinations across all 28 states — with live weather, budget filtering, shopping spots, and local food insights.
             </p>
 
             <motion.div
@@ -61,14 +61,14 @@ const HeroSection = () => {
             >
               <div className="flex items-center gap-1.5">
                 <MapPin className="w-4 h-4 text-accent" />
-                <span>40+ Destinations</span>
+                <span>200+ Destinations</span>
               </div>
               <div className="w-1 h-1 rounded-full bg-border" />
-              <span>A–Z Coverage</span>
+              <span>All 28 States</span>
               <div className="w-1 h-1 rounded-full bg-border" />
               <span>Live Weather API</span>
               <div className="w-1 h-1 rounded-full bg-border" />
-              <span>No Booking — Pure Intelligence</span>
+              <span>GPS Distance</span>
             </motion.div>
           </motion.div>
         </div>
