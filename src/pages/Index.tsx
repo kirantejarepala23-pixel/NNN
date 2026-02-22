@@ -1,15 +1,15 @@
 import { useState, useMemo } from "react";
+import { useNavigate } from "react-router-dom";
 import HeroSection from "@/components/HeroSection";
 import FilterBar from "@/components/FilterBar";
 import DestinationCard from "@/components/DestinationCard";
-import DestinationModal from "@/components/DestinationModal";
-import { destinations, type WeatherCategory, type Interest, type BudgetRange, type Destination } from "@/data/destinations";
+import { destinations, type WeatherCategory, type Interest, type BudgetRange } from "@/data/destinations";
 
 const Index = () => {
+  const navigate = useNavigate();
   const [selectedWeather, setSelectedWeather] = useState<WeatherCategory | null>(null);
   const [selectedBudget, setSelectedBudget] = useState<BudgetRange | null>(null);
   const [selectedInterest, setSelectedInterest] = useState<Interest | null>(null);
-  const [selectedDest, setSelectedDest] = useState<Destination | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
 
   const filtered = useMemo(() => {
@@ -77,7 +77,7 @@ const Index = () => {
                 key={dest.id}
                 destination={dest}
                 index={i}
-                onClick={() => setSelectedDest(dest)}
+                onClick={() => navigate(`/destination/${dest.id}`)}
               />
             ))}
           </div>
@@ -88,16 +88,10 @@ const Index = () => {
       <footer className="border-t border-border py-8">
         <div className="container mx-auto px-4 text-center">
           <p className="text-sm font-body text-muted-foreground">
-            WeatherWise India — Smart Tourism Assistant · Live weather powered by Open-Meteo
+            TourMate India — Smart Tourism Assistant · Live weather powered by Open-Meteo
           </p>
         </div>
       </footer>
-
-      <DestinationModal
-        destination={selectedDest}
-        open={!!selectedDest}
-        onClose={() => setSelectedDest(null)}
-      />
     </div>
   );
 };

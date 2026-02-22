@@ -1,0 +1,214 @@
+import { useParams, useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
+import { ArrowLeft, MapPin, Calendar, Lightbulb, UtensilsCrossed, Landmark, Thermometer, Navigation, ShoppingBag, IndianRupee, Wind, Droplets } from "lucide-react";
+import { useWeather } from "@/hooks/useWeather";
+import { useGeolocation, getDistanceKm } from "@/hooks/useGeolocation";
+import { destinations } from "@/data/destinations";
+
+const DestinationDetail = () => {
+  const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
+  const dest = destinations.find((d) => d.id === id);
+  const { position } = useGeolocation();
+
+  if (!dest) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-center">
+          <p className="text-xl font-display text-foreground mb-4">Destination not found</p>
+          <button onClick={() => navigate("/")} className="px-6 py-2 rounded-full bg-primary text-primary-foreground font-body font-medium">
+            Back to Home
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  const { data: weather } = useWeather(dest.lat, dest.lon);
+  const distance = position ? getDistanceKm(position.lat, position.lon, dest.lat, dest.lon) : null;
+
+  return (
+    <div className="min-h-screen bg-background">
+      {/* Hero Image */}
+      <div className="relative h-[50vh] md:h-[60vh] overflow-hidden">
+        <img src={dest.image} alt={dest.name} className="w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
+
+        <button
+          onClick={() => navigate("/")}
+          className="absolute top-6 left-6 z-20 flex items-center gap-2 px-4 py-2 rounded-full bg-card/90 backdrop-blur-sm text-foreground font-body text-sm font-medium hover:bg-card transition-colors"
+        >
+          <ArrowLeft className="w-4 h-4" /> Back
+        </button>
+
+        {/* Weather Badge */}
+        {weather && (
+          <div className="absolute top-6 right-6 z-20 flex items-center gap-2 bg-card/90 backdrop-blur-sm rounded-2xl px-4 py-2.5">
+            <span className="text-2xl">{weather.icon}</span>
+            <div>
+              <p className="text-lg font-display font-bold text-foreground">{weather.temperature}°C</p>
+              <p className="text-xs font-body text-muted-foreground">{weather.description}</p>
+            </div>
+          </div>
+        )}
+
+        {/* Title Overlay */}
+        <div className="absolute bottom-8 left-6 right-6 z-10">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-card drop-shadow-lg mb-2">{dest.name}</h1>
+            <div className="flex flex-wrap items-center gap-4 text-card/90 font-body text-sm">
+              <span className="flex items-center gap-1.5"><MapPin className="w-4 h-4" /> {dest.state}</span>
+              {distance !== null && (
+                <span className="flex items-center gap-1.5"><Navigation className="w-4 h-4" /> {distance} km from you</span>
+              )}
+            </div>
+          </motion.div>
+        </div>
+      </div>
+
+      {/* Content */}
+      <div className="container mx-auto px-4 py-8 max-w-4xl space-y-8">
+        {/* Quick Info Badges */}
+        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="flex flex-wrap gap-2">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-body font-medium bg-primary/10 text-primary">
+            ☀️ {dest.weatherCategory}
+          </span>
+          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-body font-medium bg-secondary/10 text-secondary">
+            <IndianRupee className="w-3 h-3" /> {dest.budget}
+          </span>
+          {dest.interests.map((i) => (
+            <span key={i} className="inline-flex px-3 py-1.5 rounded-full text-sm font-body font-medium bg-accent/10 text-accent">{i}</span>
+          ))}
+          {distance !== null && (
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-body font-medium bg-muted text-muted-foreground">
+              <Navigation className="w-3 h-3" /> {distance} km away
+            </span>
+          )}
+        </motion.div>
+
+        {/* Live Weather Card */}
+        {weather && (
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}
+            className="grid grid-cols-2 md:grid-cols-4 gap-4"
+          >
+            <div className="p-4 rounded-xl bg-primary/5 border border-primary/10 text-center">
+              <span className="text-3xl">{weather.icon}</span>
+              <p className="text-2xl font-display font-bold text-foreground mt-1">{weather.temperature}°C</p>
+              <p className="text-xs font-body text-muted-foreground">{weather.description}</p>
+            </div>
+            <div className="p-4 rounded-xl bg-card border border-border text-center">
+              <Droplets className="w-6 h-6 text-primary mx-auto" />
+              <p className="text-xl font-display font-bold text-foreground mt-2">{weather.humidity}%</p>
+              <p className="text-xs font-body text-muted-foreground">Humidity</p>
+            </div>
+            <div className="p-4 rounded-xl bg-card border border-border text-center">
+              <Wind className="w-6 h-6 text-primary mx-auto" />
+              <p className="text-xl font-display font-bold text-foreground mt-2">{weather.windSpeed}</p>
+              <p className="text-xs font-body text-muted-foreground">Wind km/h</p>
+            </div>
+            <div className="p-4 rounded-xl bg-card border border-border text-center">
+              <Thermometer className="w-6 h-6 text-primary mx-auto" />
+              <p className="text-xl font-display font-bold text-foreground mt-2">{dest.weatherCategory}</p>
+              <p className="text-xs font-body text-muted-foreground">Climate Zone</p>
+            </div>
+          </motion.div>
+        )}
+
+        {/* Description */}
+        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
+          <p className="text-lg font-body text-foreground leading-relaxed">{dest.description}</p>
+        </motion.div>
+
+        {/* Attractions */}
+        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}>
+          <h2 className="flex items-center gap-2 text-xl font-display font-bold text-foreground mb-4">
+            <Landmark className="w-5 h-5 text-primary" /> Famous Attractions
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {dest.attractions.map((a, i) => (
+              <div key={a} className="flex items-center gap-3 p-4 rounded-xl bg-card border border-border">
+                <span className="flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 text-primary font-display font-bold text-sm">{i + 1}</span>
+                <span className="font-body text-foreground">{a}</span>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+
+        {/* Local Cuisine */}
+        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
+          <h2 className="flex items-center gap-2 text-xl font-display font-bold text-foreground mb-4">
+            <UtensilsCrossed className="w-5 h-5 text-accent" /> Local Cuisine
+          </h2>
+          <div className="flex flex-wrap gap-2">
+            {dest.cuisine.map((c) => (
+              <span key={c} className="px-4 py-2 rounded-full bg-accent/10 text-accent font-body font-medium text-sm">{c}</span>
+            ))}
+          </div>
+        </motion.div>
+
+        {/* Shopping */}
+        {dest.shopping && dest.shopping.length > 0 && (
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}>
+            <h2 className="flex items-center gap-2 text-xl font-display font-bold text-foreground mb-4">
+              <ShoppingBag className="w-5 h-5 text-secondary" /> Best Shopping Spots
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {dest.shopping.map((s) => (
+                <div key={s} className="flex items-center gap-3 p-4 rounded-xl bg-secondary/5 border border-secondary/10">
+                  <ShoppingBag className="w-4 h-4 text-secondary flex-shrink-0" />
+                  <span className="font-body text-foreground">{s}</span>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        )}
+
+        {/* Best Time & Budget */}
+        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}
+          className="grid grid-cols-1 md:grid-cols-2 gap-4"
+        >
+          <div className="flex items-start gap-3 p-5 rounded-xl bg-secondary/5 border border-secondary/10">
+            <Calendar className="w-5 h-5 text-secondary mt-0.5 flex-shrink-0" />
+            <div>
+              <h3 className="font-body font-semibold text-foreground">Best Time to Visit</h3>
+              <p className="text-sm font-body text-muted-foreground mt-1">{dest.bestTime}</p>
+            </div>
+          </div>
+          <div className="flex items-start gap-3 p-5 rounded-xl bg-primary/5 border border-primary/10">
+            <IndianRupee className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
+            <div>
+              <h3 className="font-body font-semibold text-foreground">Budget Range</h3>
+              <p className="text-sm font-body text-muted-foreground mt-1">{dest.budget} — {dest.budget === "Budget" ? "₹5,000–₹15,000" : dest.budget === "Mid-Range" ? "₹15,000–₹40,000" : "₹40,000+"} (approx. 3–4 days)</p>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Tips */}
+        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45 }}>
+          <h2 className="flex items-center gap-2 text-xl font-display font-bold text-foreground mb-4">
+            <Lightbulb className="w-5 h-5 text-primary" /> Travel Tips
+          </h2>
+          <div className="space-y-2">
+            {dest.tips.map((t, i) => (
+              <div key={i} className="flex items-start gap-3 p-3 rounded-lg bg-muted/50">
+                <span className="flex items-center justify-center w-6 h-6 rounded-full bg-primary/10 text-primary font-body font-bold text-xs flex-shrink-0 mt-0.5">{i + 1}</span>
+                <p className="text-sm font-body text-muted-foreground">{t}</p>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+      </div>
+
+      {/* Footer */}
+      <footer className="border-t border-border py-8 mt-8">
+        <div className="container mx-auto px-4 text-center">
+          <p className="text-sm font-body text-muted-foreground">
+            TourMate India — Smart Tourism Assistant · Live weather powered by Open-Meteo
+          </p>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default DestinationDetail;
