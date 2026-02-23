@@ -14,7 +14,72 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      destinations: {
+        Row: {
+          attractions: string[]
+          best_months: number[]
+          best_time: string
+          budget: string
+          category: string
+          created_at: string
+          cuisine: string[]
+          description: string
+          id: string
+          image: string
+          interests: string[]
+          lat: number
+          lon: number
+          name: string
+          region: string
+          shopping: string[]
+          state: string
+          tips: string[]
+          weather_category: string
+        }
+        Insert: {
+          attractions?: string[]
+          best_months?: number[]
+          best_time?: string
+          budget?: string
+          category?: string
+          created_at?: string
+          cuisine?: string[]
+          description?: string
+          id?: string
+          image?: string
+          interests?: string[]
+          lat?: number
+          lon?: number
+          name: string
+          region?: string
+          shopping?: string[]
+          state: string
+          tips?: string[]
+          weather_category?: string
+        }
+        Update: {
+          attractions?: string[]
+          best_months?: number[]
+          best_time?: string
+          budget?: string
+          category?: string
+          created_at?: string
+          cuisine?: string[]
+          description?: string
+          id?: string
+          image?: string
+          interests?: string[]
+          lat?: number
+          lon?: number
+          name?: string
+          region?: string
+          shopping?: string[]
+          state?: string
+          tips?: string[]
+          weather_category?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
