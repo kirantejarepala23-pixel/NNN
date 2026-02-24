@@ -16,66 +16,66 @@ export type Database = {
     Tables: {
       destinations: {
         Row: {
-          attractions: string[]
-          best_months: number[]
+          attractions: string[] | null
+          best_months: number[] | null
           best_time: string
           budget: string
           category: string
           created_at: string
-          cuisine: string[]
+          cuisine: string[] | null
           description: string
           id: string
           image: string
-          interests: string[]
+          interests: string[] | null
           lat: number
           lon: number
           name: string
           region: string
-          shopping: string[]
+          shopping: string[] | null
           state: string
-          tips: string[]
+          tips: string[] | null
           weather_category: string
         }
         Insert: {
-          attractions?: string[]
-          best_months?: number[]
+          attractions?: string[] | null
+          best_months?: number[] | null
           best_time?: string
           budget?: string
           category?: string
           created_at?: string
-          cuisine?: string[]
+          cuisine?: string[] | null
           description?: string
           id?: string
           image?: string
-          interests?: string[]
+          interests?: string[] | null
           lat?: number
           lon?: number
           name: string
           region?: string
-          shopping?: string[]
+          shopping?: string[] | null
           state: string
-          tips?: string[]
+          tips?: string[] | null
           weather_category?: string
         }
         Update: {
-          attractions?: string[]
-          best_months?: number[]
+          attractions?: string[] | null
+          best_months?: number[] | null
           best_time?: string
           budget?: string
           category?: string
           created_at?: string
-          cuisine?: string[]
+          cuisine?: string[] | null
           description?: string
           id?: string
           image?: string
-          interests?: string[]
+          interests?: string[] | null
           lat?: number
           lon?: number
           name?: string
           region?: string
-          shopping?: string[]
+          shopping?: string[] | null
           state?: string
-          tips?: string[]
+          tips?: string[] | null
           weather_category?: string
         }
         Relationships: []
