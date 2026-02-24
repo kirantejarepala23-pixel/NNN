@@ -1,78 +1,152 @@
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { Search, SlidersHorizontal, X } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import HeroSection from "@/components/HeroSection";
 import FilterBar from "@/components/FilterBar";
 import DestinationCard from "@/components/DestinationCard";
-import { destinations, type WeatherCategory, type Interest, type BudgetRange } from "@/data/destinations";
+import { useDestinations, type WeatherCategory, type Interest, type BudgetRange } from "@/hooks/useDestinations";
 
 const Index = () => {
   const navigate = useNavigate();
   const [selectedWeather, setSelectedWeather] = useState<WeatherCategory | null>(null);
   const [selectedBudget, setSelectedBudget] = useState<BudgetRange | null>(null);
   const [selectedInterest, setSelectedInterest] = useState<Interest | null>(null);
+  const [selectedMonth, setSelectedMonth] = useState<number | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
+  const [showFilters, setShowFilters] = useState(true);
 
-  const filtered = useMemo(() => {
-    return destinations
-      .filter((d) => {
-        if (selectedWeather && d.weatherCategory !== selectedWeather) return false;
-        if (selectedBudget && d.budget !== selectedBudget) return false;
-        if (selectedInterest && !d.interests.includes(selectedInterest)) return false;
-        if (searchQuery && !d.name.toLowerCase().includes(searchQuery.toLowerCase()) && !d.state.toLowerCase().includes(searchQuery.toLowerCase())) return false;
-        return true;
-      })
-      .sort((a, b) => a.name.localeCompare(b.name));
-  }, [selectedWeather, selectedBudget, selectedInterest, searchQuery]);
+  const { data: destinations = [], isLoading } = useDestinations({
+    weather: selectedWeather,
+    budget: selectedBudget,
+    interest: selectedInterest,
+    month: selectedMonth,
+    search: searchQuery || undefined,
+  });
+
+  const hasActiveFilters = selectedWeather || selectedBudget || selectedInterest || selectedMonth || searchQuery;
 
   return (
     <div className="min-h-screen bg-background">
       <HeroSection />
 
-      <FilterBar
-        selectedWeather={selectedWeather}
-        setSelectedWeather={setSelectedWeather}
-        selectedBudget={selectedBudget}
-        setSelectedBudget={setSelectedBudget}
-        selectedInterest={selectedInterest}
-        setSelectedInterest={setSelectedInterest}
-      />
+      {/* Filter Toggle & Search */}
+      <div id="destinations" className="container mx-auto px-4 pt-8">
+        <div className="flex items-center gap-3 mb-4">
+          <button
+            onClick={() => setShowFilters(!showFilters)}
+            className={`flex items-center gap-2 px-5 py-3 rounded-2xl font-body font-bold text-sm transition-all border ${
+              showFilters ? "bg-primary text-primary-foreground border-primary" : "bg-card text-foreground border-border hover:border-primary/40"
+            }`}
+          >
+            <SlidersHorizontal className="w-4 h-4" />
+            Filters
+          </button>
 
-      {/* Search + Results */}
-      <section className="container mx-auto px-4 pb-16">
-        <div className="flex items-center justify-between mb-6">
-          <div>
-            <h2 className="text-2xl font-display font-bold text-foreground">
-              {filtered.length} Destination{filtered.length !== 1 ? "s" : ""}
-            </h2>
-            <p className="text-sm font-body text-muted-foreground">Sorted A–Z with live weather</p>
+          <div className="flex-1 relative">
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            <input
+              type="text"
+              placeholder="Search destinations, states..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full pl-11 pr-10 py-3 rounded-2xl border border-border bg-card text-foreground text-sm font-body placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/40"
+            />
+            {searchQuery && (
+              <button onClick={() => setSearchQuery("")} className="absolute right-3 top-1/2 -translate-y-1/2">
+                <X className="w-4 h-4 text-muted-foreground hover:text-foreground" />
+              </button>
+            )}
           </div>
-          <input
-            type="text"
-            placeholder="Search destinations..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="px-4 py-2 rounded-xl border border-border bg-card text-foreground text-sm font-body placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 w-48 md:w-64"
-          />
         </div>
+      </div>
 
-        {filtered.length === 0 ? (
-          <div className="text-center py-20">
-            <p className="text-lg font-body text-muted-foreground">No destinations match your filters.</p>
+      <AnimatePresence>
+        {showFilters && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            <FilterBar
+              selectedWeather={selectedWeather}
+              setSelectedWeather={setSelectedWeather}
+              selectedBudget={selectedBudget}
+              setSelectedBudget={setSelectedBudget}
+              selectedInterest={selectedInterest}
+              setSelectedInterest={setSelectedInterest}
+              selectedMonth={selectedMonth}
+              setSelectedMonth={setSelectedMonth}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Results */}
+      <section className="container mx-auto px-4 pb-16">
+        <div className="flex items-center justify-between mb-8">
+          <div>
+            <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground">
+              {isLoading ? "Loading..." : `${destinations.length} Destination${destinations.length !== 1 ? "s" : ""}`}
+            </h2>
+            <p className="text-sm font-body text-muted-foreground mt-1">
+              {selectedMonth ? `Best places to visit in ${["January","February","March","April","May","June","July","August","September","October","November","December"][selectedMonth - 1]}` : "Sorted A–Z with live weather"}
+            </p>
+          </div>
+          {hasActiveFilters && (
             <button
               onClick={() => {
                 setSelectedWeather(null);
                 setSelectedBudget(null);
                 setSelectedInterest(null);
+                setSelectedMonth(null);
                 setSearchQuery("");
               }}
-              className="mt-4 px-6 py-2 rounded-full bg-primary text-primary-foreground font-body font-medium text-sm hover:opacity-90 transition-opacity"
+              className="px-5 py-2.5 rounded-2xl bg-destructive/10 text-destructive font-body font-bold text-sm hover:bg-destructive/20 transition-colors"
+            >
+              Clear All
+            </button>
+          )}
+        </div>
+
+        {isLoading ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {Array.from({ length: 8 }).map((_, i) => (
+              <div key={i} className="rounded-3xl border border-border bg-card overflow-hidden animate-pulse">
+                <div className="h-52 bg-muted" />
+                <div className="p-5 space-y-3">
+                  <div className="h-4 bg-muted rounded w-3/4" />
+                  <div className="h-3 bg-muted rounded w-full" />
+                  <div className="flex gap-2">
+                    <div className="h-6 w-16 bg-muted rounded-xl" />
+                    <div className="h-6 w-16 bg-muted rounded-xl" />
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : destinations.length === 0 ? (
+          <div className="text-center py-20">
+            <p className="text-6xl mb-4">🏔️</p>
+            <p className="text-xl font-display font-bold text-foreground mb-2">No destinations found</p>
+            <p className="text-sm font-body text-muted-foreground mb-6">Try adjusting your filters or search query</p>
+            <button
+              onClick={() => {
+                setSelectedWeather(null);
+                setSelectedBudget(null);
+                setSelectedInterest(null);
+                setSelectedMonth(null);
+                setSearchQuery("");
+              }}
+              className="px-6 py-3 rounded-2xl bg-primary text-primary-foreground font-body font-bold text-sm hover:opacity-90 transition-opacity"
             >
               Clear all filters
             </button>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {filtered.map((dest, i) => (
+            {destinations.map((dest, i) => (
               <DestinationCard
                 key={dest.id}
                 destination={dest}
@@ -85,10 +159,11 @@ const Index = () => {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-border py-8">
+      <footer className="border-t border-border py-10 bg-card">
         <div className="container mx-auto px-4 text-center">
+          <h3 className="text-2xl font-display font-bold text-foreground mb-2">TourMate India</h3>
           <p className="text-sm font-body text-muted-foreground">
-            TourMate India — Smart Tourism Assistant · Live weather powered by Open-Meteo
+            Smart Tourism Assistant · 1500+ Destinations · Live Weather · Month-Wise Planning
           </p>
         </div>
       </footer>

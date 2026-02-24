@@ -1,115 +1,89 @@
 import { motion } from "framer-motion";
-import { MapPin, CloudSun, Brain, Wallet, Globe, Utensils } from "lucide-react";
-
-const features = [
-  {
-    icon: <CloudSun className="w-6 h-6" />,
-    title: "Weather-First Decisions",
-    desc: "Unlike booking apps that show weather separately, we use real-time weather as a core decision parameter.",
-  },
-  {
-    icon: <Wallet className="w-6 h-6" />,
-    title: "Budget-Smart Filtering",
-    desc: "No package pushing — filter by your actual budget range and find matching destinations instantly.",
-  },
-  {
-    icon: <Globe className="w-6 h-6" />,
-    title: "A–Z Coverage, Small Towns Too",
-    desc: "Equal focus on lesser-known gems like Gokarna, Pushkar, Wayanad alongside major cities.",
-  },
-  {
-    icon: <Utensils className="w-6 h-6" />,
-    title: "Local Food & Culture",
-    desc: "Deep cuisine insights, cultural tips, and best-time-to-visit data — not just hotel listings.",
-  },
-];
+import { MapPin, Compass, Sparkles, Calendar } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const HeroSection = () => {
+  const navigate = useNavigate();
+
   return (
-    <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-20 md:py-28">
-        <div className="absolute inset-0 opacity-30">
-          <div className="absolute top-10 left-10 w-72 h-72 rounded-full bg-primary/20 blur-3xl" />
-          <div className="absolute bottom-10 right-10 w-96 h-96 rounded-full bg-secondary/20 blur-3xl" />
-        </div>
+    <section className="relative overflow-hidden min-h-[70vh] flex items-center justify-center">
+      {/* Animated Background */}
+      <div className="absolute inset-0 bg-gradient-to-br from-primary via-accent to-secondary" />
+      <div className="absolute inset-0 opacity-20">
+        <div className="absolute top-0 left-0 w-full h-full bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSIyMCIgY3k9IjIwIiByPSIxIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4zIi8+PC9zdmc+')] bg-repeat" />
+      </div>
+      <div className="absolute top-20 -left-20 w-80 h-80 rounded-full bg-primary-foreground/10 blur-3xl animate-pulse" />
+      <div className="absolute bottom-10 -right-20 w-96 h-96 rounded-full bg-primary-foreground/10 blur-3xl animate-pulse" style={{ animationDelay: "1s" }} />
 
-        <div className="container relative z-10 mx-auto px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="max-w-3xl mx-auto text-center"
-          >
-            <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-2 mb-6">
-              <Brain className="w-4 h-4 text-primary" />
-              <span className="text-sm font-medium font-body text-primary">Smart Travel Decision Support — Not a Booking App</span>
-            </div>
-
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold font-display text-foreground leading-tight mb-6">
-              <span className="text-primary">Tour</span>Mate India
-            </h1>
-
-            <p className="text-lg md:text-xl font-body text-muted-foreground max-w-2xl mx-auto mb-8">
-              An intelligent travel guide covering 200+ destinations across all 28 states — with live weather, budget filtering, shopping spots, and local food insights.
-            </p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3, duration: 0.6 }}
-              className="flex items-center justify-center gap-6 text-sm text-muted-foreground font-body flex-wrap"
-            >
-              <div className="flex items-center gap-1.5">
-                <MapPin className="w-4 h-4 text-accent" />
-                <span>200+ Destinations</span>
-              </div>
-              <div className="w-1 h-1 rounded-full bg-border" />
-              <span>All 28 States</span>
-              <div className="w-1 h-1 rounded-full bg-border" />
-              <span>Live Weather API</span>
-              <div className="w-1 h-1 rounded-full bg-border" />
-              <span>GPS Distance</span>
-            </motion.div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* USP Section */}
-      <section className="container mx-auto px-4 py-12">
+      <div className="container relative z-10 mx-auto px-4 py-16 text-center">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4, duration: 0.6 }}
-          className="text-center mb-8"
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
         >
-          <h2 className="text-2xl md:text-3xl font-display font-bold text-foreground mb-2">
-            What Makes This Different?
-          </h2>
-          <p className="font-body text-muted-foreground max-w-xl mx-auto">
-            Unlike MakeMyTrip or Booking.com, we're not selling tickets. We help you <strong className="text-foreground">decide where to go</strong> based on real data.
-          </p>
-        </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="inline-flex items-center gap-2 rounded-full bg-primary-foreground/20 backdrop-blur-sm px-5 py-2.5 mb-8 border border-primary-foreground/20"
+          >
+            <Sparkles className="w-4 h-4 text-primary-foreground" />
+            <span className="text-sm font-semibold font-body text-primary-foreground tracking-wide uppercase">Smart Travel Intelligence</span>
+          </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {features.map((f, i) => (
-            <motion.div
-              key={f.title}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 + i * 0.1, duration: 0.4 }}
-              className="p-5 rounded-xl border border-border bg-card text-center space-y-3"
-              style={{ boxShadow: "var(--shadow-card)" }}
+          <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold font-display text-primary-foreground leading-[0.9] mb-6 tracking-tight">
+            Tour<span className="italic">Mate</span>
+            <br />
+            <span className="text-primary-foreground/70 text-3xl md:text-5xl lg:text-6xl">India</span>
+          </h1>
+
+          <p className="text-lg md:text-xl font-body text-primary-foreground/80 max-w-2xl mx-auto mb-10 leading-relaxed">
+            Your intelligent travel companion covering <strong className="text-primary-foreground">1500+ destinations</strong> across all states — 
+            with live weather, month-wise planning, budget filtering, and local insights.
+          </p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5 }}
+            className="flex flex-col sm:flex-row items-center justify-center gap-4"
+          >
+            <button
+              onClick={() => document.getElementById("destinations")?.scrollIntoView({ behavior: "smooth" })}
+              className="px-8 py-4 rounded-2xl bg-primary-foreground text-primary font-body font-bold text-lg hover:scale-105 transition-transform shadow-2xl"
             >
-              <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-primary/10 text-primary mx-auto">
-                {f.icon}
-              </div>
-              <h3 className="font-display font-semibold text-foreground text-sm">{f.title}</h3>
-              <p className="text-xs font-body text-muted-foreground leading-relaxed">{f.desc}</p>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-    </>
+              Explore Destinations
+            </button>
+            <button
+              onClick={() => navigate("/plan")}
+              className="px-8 py-4 rounded-2xl bg-primary-foreground/10 backdrop-blur-sm border-2 border-primary-foreground/30 text-primary-foreground font-body font-bold text-lg hover:bg-primary-foreground/20 transition-all flex items-center gap-2"
+            >
+              <Calendar className="w-5 h-5" /> Plan My Trip
+            </button>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.8 }}
+            className="flex items-center justify-center gap-8 mt-12 text-primary-foreground/60 text-sm font-body"
+          >
+            <div className="flex items-center gap-2">
+              <MapPin className="w-4 h-4" />
+              <span>1500+ Places</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Compass className="w-4 h-4" />
+              <span>All 28 States + 8 UTs</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span>🌤️</span>
+              <span>Live Weather</span>
+            </div>
+          </motion.div>
+        </motion.div>
+      </div>
+    </section>
   );
 };
 

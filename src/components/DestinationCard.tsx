@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
-import { MapPin, Thermometer } from "lucide-react";
+import { MapPin, Navigation } from "lucide-react";
 import { useWeather } from "@/hooks/useWeather";
-import type { Destination } from "@/data/destinations";
+import { useGeolocation, getDistanceKm } from "@/hooks/useGeolocation";
+import type { Destination } from "@/hooks/useDestinations";
 
 interface DestinationCardProps {
   destination: Destination;
@@ -11,58 +12,83 @@ interface DestinationCardProps {
 
 const DestinationCard = ({ destination, index, onClick }: DestinationCardProps) => {
   const { data: weather } = useWeather(destination.lat, destination.lon);
+  const { position } = useGeolocation();
+  const distance = position ? getDistanceKm(position.lat, position.lon, destination.lat, destination.lon) : null;
+
+  // Generate Unsplash image for destination
+  const imageUrl = destination.image && destination.image !== '/placeholder.svg'
+    ? destination.image
+    : `https://source.unsplash.com/600x400/?${encodeURIComponent(destination.name + ' India travel')}`;
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.05, duration: 0.4 }}
+      transition={{ delay: Math.min(index * 0.03, 0.5), duration: 0.5 }}
       onClick={onClick}
-      className="group cursor-pointer rounded-2xl overflow-hidden border border-border bg-card transition-all duration-300 hover:shadow-[var(--shadow-card-hover)] hover:-translate-y-1"
+      className="group cursor-pointer rounded-3xl overflow-hidden border border-border bg-card transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 hover:border-primary/30"
     >
       {/* Image */}
-      <div className="relative h-48 overflow-hidden">
+      <div className="relative h-52 overflow-hidden">
         <img
-          src={destination.image}
+          src={imageUrl}
           alt={destination.name}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
           loading="lazy"
+          onError={(e) => {
+            (e.target as HTMLImageElement).src = `https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=600&h=400&fit=crop`;
+          }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-foreground/60 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/20 to-transparent" />
 
         {/* Weather badge */}
         {weather && (
-          <div className="absolute top-3 right-3 flex items-center gap-1 bg-card/90 backdrop-blur-sm rounded-full px-3 py-1.5 text-sm font-body font-medium text-foreground">
-            <span>{weather.icon}</span>
+          <div className="absolute top-3 right-3 flex items-center gap-1.5 bg-card/95 backdrop-blur-md rounded-2xl px-3 py-2 text-sm font-body font-bold text-foreground shadow-lg">
+            <span className="text-lg">{weather.icon}</span>
             <span>{weather.temperature}°C</span>
           </div>
         )}
 
+        {/* Category badge */}
+        <div className="absolute top-3 left-3">
+          <span className="px-3 py-1.5 rounded-xl bg-primary/90 backdrop-blur-sm text-primary-foreground text-xs font-body font-bold uppercase tracking-wider">
+            {destination.category}
+          </span>
+        </div>
+
         {/* Name overlay */}
-        <div className="absolute bottom-3 left-3">
-          <h3 className="text-xl font-display font-bold text-card">{destination.name}</h3>
-          <div className="flex items-center gap-1 text-card/80 text-sm font-body">
-            <MapPin className="w-3 h-3" />
-            {destination.state}
+        <div className="absolute bottom-4 left-4 right-4">
+          <h3 className="text-2xl font-display font-bold text-primary-foreground drop-shadow-lg leading-tight">{destination.name}</h3>
+          <div className="flex items-center gap-3 mt-1">
+            <span className="flex items-center gap-1 text-primary-foreground/80 text-sm font-body">
+              <MapPin className="w-3.5 h-3.5" />
+              {destination.state}
+            </span>
+            {distance !== null && (
+              <span className="flex items-center gap-1 text-primary-foreground/70 text-xs font-body">
+                <Navigation className="w-3 h-3" />
+                {distance} km
+              </span>
+            )}
           </div>
         </div>
       </div>
 
       {/* Content */}
-      <div className="p-4 space-y-3">
-        <p className="text-sm font-body text-muted-foreground line-clamp-2">{destination.description}</p>
+      <div className="p-5 space-y-3">
+        <p className="text-sm font-body text-muted-foreground line-clamp-2 leading-relaxed">{destination.description}</p>
 
         <div className="flex flex-wrap gap-1.5">
-          <span className="inline-block px-2 py-0.5 rounded-full text-xs font-body font-medium bg-primary/10 text-primary">
-            {destination.weatherCategory}
+          <span className="inline-block px-2.5 py-1 rounded-xl text-xs font-body font-bold bg-primary/10 text-primary">
+            {destination.weather_category}
           </span>
-          <span className="inline-block px-2 py-0.5 rounded-full text-xs font-body font-medium bg-secondary/10 text-secondary">
+          <span className="inline-block px-2.5 py-1 rounded-xl text-xs font-body font-bold bg-secondary/10 text-secondary">
             {destination.budget}
           </span>
-          {destination.interests.map((i) => (
+          {(destination.interests || []).slice(0, 2).map((i) => (
             <span
               key={i}
-              className="inline-block px-2 py-0.5 rounded-full text-xs font-body font-medium bg-accent/10 text-accent"
+              className="inline-block px-2.5 py-1 rounded-xl text-xs font-body font-bold bg-accent/10 text-accent"
             >
               {i}
             </span>
@@ -70,11 +96,8 @@ const DestinationCard = ({ destination, index, onClick }: DestinationCardProps) 
         </div>
 
         {weather && (
-          <div className="flex items-center gap-3 pt-2 border-t border-border text-xs font-body text-muted-foreground">
-            <div className="flex items-center gap-1">
-              <Thermometer className="w-3 h-3" />
-              {weather.description}
-            </div>
+          <div className="flex items-center gap-3 pt-3 border-t border-border text-xs font-body text-muted-foreground">
+            <span>{weather.description}</span>
             <span>💧 {weather.humidity}%</span>
             <span>💨 {weather.windSpeed} km/h</span>
           </div>
