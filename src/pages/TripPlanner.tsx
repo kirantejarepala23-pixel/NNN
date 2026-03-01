@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowLeft, Calendar, MapPin, Compass, Sparkles } from "lucide-react";
+import { ArrowLeft, Calendar, Compass, Sparkles } from "lucide-react";
 import DestinationCard from "@/components/DestinationCard";
+import GroupBudgetPlanner from "@/components/GroupBudgetPlanner";
 import { useDestinations, type WeatherCategory, type Interest, type BudgetRange } from "@/hooks/useDestinations";
 
 const MONTHS = [
@@ -22,7 +23,6 @@ const MONTHS = [
 
 const TripPlanner = () => {
   const navigate = useNavigate();
-  const [step, setStep] = useState(1);
   const [selectedMonth, setSelectedMonth] = useState<number | null>(null);
   const [selectedWeather, setSelectedWeather] = useState<WeatherCategory | null>(null);
   const [selectedInterest, setSelectedInterest] = useState<Interest | null>(null);
@@ -54,15 +54,20 @@ const TripPlanner = () => {
               <h1 className="text-4xl md:text-5xl font-display font-bold">Trip Planner</h1>
             </div>
             <p className="text-lg font-body text-primary-foreground/80 max-w-2xl">
-              Tell us when you want to travel and what you love — we'll recommend the perfect destinations across India.
+              Tell us when you want to travel, your group size, and what you love — we'll recommend the perfect destinations across India.
             </p>
           </motion.div>
         </div>
       </div>
 
-      <div className="container mx-auto px-4 py-10 max-w-6xl">
-        {/* Step 1: Month Selection */}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-10">
+      <div className="container mx-auto px-4 py-10 max-w-6xl space-y-10">
+        {/* Group Budget Planner */}
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+          <GroupBudgetPlanner />
+        </motion.div>
+
+        {/* Month Selection */}
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
           <h2 className="flex items-center gap-2 text-2xl font-display font-bold text-foreground mb-6">
             <Calendar className="w-6 h-6 text-primary" />
             <span>When are you planning to travel?</span>
@@ -71,7 +76,7 @@ const TripPlanner = () => {
             {MONTHS.map((m, i) => (
               <button
                 key={m.name}
-                onClick={() => { setSelectedMonth(i + 1); setStep(2); }}
+                onClick={() => setSelectedMonth(i + 1)}
                 className={`flex flex-col items-center gap-2 p-4 rounded-2xl border-2 transition-all duration-300 ${
                   selectedMonth === i + 1
                     ? "bg-primary text-primary-foreground border-primary shadow-lg scale-105"
@@ -85,9 +90,9 @@ const TripPlanner = () => {
           </div>
         </motion.div>
 
-        {/* Step 2: Preferences */}
+        {/* Preferences */}
         {selectedMonth && (
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-10 space-y-6">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
             <h2 className="flex items-center gap-2 text-2xl font-display font-bold text-foreground">
               <Compass className="w-6 h-6 text-secondary" />
               <span>Refine your preferences</span>
@@ -95,7 +100,6 @@ const TripPlanner = () => {
             </h2>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {/* Weather */}
               <div className="bg-card rounded-2xl border border-border p-5">
                 <h3 className="text-xs uppercase tracking-widest text-muted-foreground font-body font-bold mb-3">Weather</h3>
                 <div className="flex flex-wrap gap-2">
@@ -107,7 +111,6 @@ const TripPlanner = () => {
                 </div>
               </div>
 
-              {/* Interest */}
               <div className="bg-card rounded-2xl border border-border p-5">
                 <h3 className="text-xs uppercase tracking-widest text-muted-foreground font-body font-bold mb-3">Interest</h3>
                 <div className="flex flex-wrap gap-2">
@@ -119,7 +122,6 @@ const TripPlanner = () => {
                 </div>
               </div>
 
-              {/* Budget */}
               <div className="bg-card rounded-2xl border border-border p-5">
                 <h3 className="text-xs uppercase tracking-widest text-muted-foreground font-body font-bold mb-3">Budget</h3>
                 <div className="flex flex-wrap gap-2">

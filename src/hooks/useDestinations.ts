@@ -24,6 +24,22 @@ export interface Destination {
   tips: string[];
   best_time: string;
   best_months: number[];
+  luggage_tips: string[];
+  has_internet: boolean;
+  connectivity_note: string;
+}
+
+export interface SubPlace {
+  id: string;
+  destination_id: string;
+  name: string;
+  description: string;
+  image: string;
+  lat: number;
+  lon: number;
+  entry_fee: string;
+  timings: string;
+  rating: number;
 }
 
 interface Filters {
@@ -44,24 +60,12 @@ export function useDestinations(filters: Filters = {}) {
         .select("*")
         .order("name");
 
-      if (filters.weather) {
-        query = query.eq("weather_category", filters.weather);
-      }
-      if (filters.budget) {
-        query = query.eq("budget", filters.budget);
-      }
-      if (filters.interest) {
-        query = query.contains("interests", [filters.interest]);
-      }
-      if (filters.month) {
-        query = query.contains("best_months", [filters.month]);
-      }
-      if (filters.search) {
-        query = query.or(`name.ilike.%${filters.search}%,state.ilike.%${filters.search}%`);
-      }
-      if (filters.state) {
-        query = query.eq("state", filters.state);
-      }
+      if (filters.weather) query = query.eq("weather_category", filters.weather);
+      if (filters.budget) query = query.eq("budget", filters.budget);
+      if (filters.interest) query = query.contains("interests", [filters.interest]);
+      if (filters.month) query = query.contains("best_months", [filters.month]);
+      if (filters.search) query = query.or(`name.ilike.%${filters.search}%,state.ilike.%${filters.search}%`);
+      if (filters.state) query = query.eq("state", filters.state);
 
       const { data, error } = await query;
       if (error) throw error;
@@ -84,6 +88,22 @@ export function useDestination(id: string) {
       return data as Destination;
     },
     enabled: !!id,
+  });
+}
+
+export function useSubPlaces(destinationId: string) {
+  return useQuery({
+    queryKey: ["sub_places", destinationId],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("sub_places")
+        .select("*")
+        .eq("destination_id", destinationId)
+        .order("name");
+      if (error) throw error;
+      return (data || []) as SubPlace[];
+    },
+    enabled: !!destinationId,
   });
 }
 

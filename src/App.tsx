@@ -7,6 +7,7 @@ import Index from "./pages/Index";
 import DestinationDetail from "./pages/DestinationDetail";
 import TripPlanner from "./pages/TripPlanner";
 import NotFound from "./pages/NotFound";
+import OfflineBanner from "./components/OfflineBanner";
 
 const queryClient = new QueryClient();
 
@@ -15,6 +16,7 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
+      <OfflineBanner />
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />

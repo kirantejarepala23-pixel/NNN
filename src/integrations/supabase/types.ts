@@ -21,14 +21,17 @@ export type Database = {
           best_time: string
           budget: string
           category: string
+          connectivity_note: string | null
           created_at: string
           cuisine: string[] | null
           description: string
+          has_internet: boolean | null
           id: string
           image: string
           interests: string[] | null
           lat: number
           lon: number
+          luggage_tips: string[] | null
           name: string
           region: string
           shopping: string[] | null
@@ -42,14 +45,17 @@ export type Database = {
           best_time?: string
           budget?: string
           category?: string
+          connectivity_note?: string | null
           created_at?: string
           cuisine?: string[] | null
           description?: string
+          has_internet?: boolean | null
           id?: string
           image?: string
           interests?: string[] | null
           lat?: number
           lon?: number
+          luggage_tips?: string[] | null
           name: string
           region?: string
           shopping?: string[] | null
@@ -63,14 +69,17 @@ export type Database = {
           best_time?: string
           budget?: string
           category?: string
+          connectivity_note?: string | null
           created_at?: string
           cuisine?: string[] | null
           description?: string
+          has_internet?: boolean | null
           id?: string
           image?: string
           interests?: string[] | null
           lat?: number
           lon?: number
+          luggage_tips?: string[] | null
           name?: string
           region?: string
           shopping?: string[] | null
@@ -79,6 +88,56 @@ export type Database = {
           weather_category?: string
         }
         Relationships: []
+      }
+      sub_places: {
+        Row: {
+          created_at: string
+          description: string
+          destination_id: string
+          entry_fee: string | null
+          id: string
+          image: string
+          lat: number
+          lon: number
+          name: string
+          rating: number | null
+          timings: string | null
+        }
+        Insert: {
+          created_at?: string
+          description?: string
+          destination_id: string
+          entry_fee?: string | null
+          id?: string
+          image?: string
+          lat?: number
+          lon?: number
+          name: string
+          rating?: number | null
+          timings?: string | null
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          destination_id?: string
+          entry_fee?: string | null
+          id?: string
+          image?: string
+          lat?: number
+          lon?: number
+          name?: string
+          rating?: number | null
+          timings?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sub_places_destination_id_fkey"
+            columns: ["destination_id"]
+            isOneToOne: false
+            referencedRelation: "destinations"
+            referencedColumns: ["id"]
+          },
+        ]
       }
     }
     Views: {
