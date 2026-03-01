@@ -1,14 +1,19 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowLeft, MapPin, Calendar, Lightbulb, UtensilsCrossed, Landmark, Thermometer, Navigation, ShoppingBag, IndianRupee, Wind, Droplets } from "lucide-react";
+import { ArrowLeft, MapPin, Calendar, Lightbulb, UtensilsCrossed, Landmark, Thermometer, Navigation, ShoppingBag, IndianRupee, Wind, Droplets, Map } from "lucide-react";
 import { useWeather } from "@/hooks/useWeather";
 import { useGeolocation, getDistanceKm } from "@/hooks/useGeolocation";
-import { useDestination } from "@/hooks/useDestinations";
+import { useDestination, useSubPlaces } from "@/hooks/useDestinations";
+import GoogleMapsButton from "@/components/GoogleMapsButton";
+import ConnectivityWarning from "@/components/ConnectivityWarning";
+import LuggageSuggestion from "@/components/LuggageSuggestion";
+import SubPlaceCard from "@/components/SubPlaceCard";
 
 const DestinationDetail = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { data: dest, isLoading } = useDestination(id || "");
+  const { data: subPlaces = [] } = useSubPlaces(id || "");
   const { position } = useGeolocation();
 
   if (isLoading) {
@@ -40,7 +45,7 @@ const DestinationDetail = () => {
   const distance = position ? getDistanceKm(position.lat, position.lon, dest.lat, dest.lon) : null;
   const imageUrl = dest.image && dest.image !== '/placeholder.svg'
     ? dest.image
-    : `https://source.unsplash.com/1200x600/?${encodeURIComponent(dest.name + ' India landmark')}`;
+    : `https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1200&h=600&fit=crop`;
 
   return (
     <div className="min-h-screen bg-background">
@@ -56,22 +61,26 @@ const DestinationDetail = () => {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
 
-        <button
-          onClick={() => navigate("/")}
-          className="absolute top-6 left-6 z-20 flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-card/90 backdrop-blur-md text-foreground font-body text-sm font-bold hover:bg-card transition-colors shadow-lg"
-        >
-          <ArrowLeft className="w-4 h-4" /> Back
-        </button>
+        <div className="absolute top-6 left-6 right-6 z-20 flex items-center justify-between">
+          <button
+            onClick={() => navigate("/")}
+            className="flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-card/90 backdrop-blur-md text-foreground font-body text-sm font-bold hover:bg-card transition-colors shadow-lg"
+          >
+            <ArrowLeft className="w-4 h-4" /> Back
+          </button>
 
-        {weather && (
-          <div className="absolute top-6 right-6 z-20 flex items-center gap-3 bg-card/90 backdrop-blur-md rounded-2xl px-5 py-3 shadow-lg">
-            <span className="text-3xl">{weather.icon}</span>
-            <div>
-              <p className="text-xl font-display font-bold text-foreground">{weather.temperature}°C</p>
-              <p className="text-xs font-body text-muted-foreground">{weather.description}</p>
-            </div>
+          <div className="flex gap-2">
+            {weather && (
+              <div className="flex items-center gap-3 bg-card/90 backdrop-blur-md rounded-2xl px-5 py-3 shadow-lg">
+                <span className="text-3xl">{weather.icon}</span>
+                <div>
+                  <p className="text-xl font-display font-bold text-foreground">{weather.temperature}°C</p>
+                  <p className="text-xs font-body text-muted-foreground">{weather.description}</p>
+                </div>
+              </div>
+            )}
           </div>
-        )}
+        </div>
 
         <div className="absolute bottom-8 left-6 right-6 z-10">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
@@ -91,6 +100,15 @@ const DestinationDetail = () => {
 
       {/* Content */}
       <div className="container mx-auto px-4 py-10 max-w-4xl space-y-10">
+        {/* Google Maps + Quick Actions */}
+        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="flex flex-wrap gap-3">
+          <GoogleMapsButton lat={dest.lat} lon={dest.lon} name={dest.name} variant="directions" />
+          <GoogleMapsButton lat={dest.lat} lon={dest.lon} name={dest.name} variant="view" className="bg-secondary text-secondary-foreground" />
+        </motion.div>
+
+        {/* Connectivity Warning */}
+        <ConnectivityWarning hasInternet={dest.has_internet ?? true} connectivityNote={dest.connectivity_note || ""} />
+
         {/* Quick Badges */}
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="flex flex-wrap gap-2">
           <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl text-sm font-body font-bold bg-primary/10 text-primary">
@@ -142,9 +160,28 @@ const DestinationDetail = () => {
           <p className="text-lg font-body text-foreground leading-relaxed">{dest.description}</p>
         </motion.div>
 
+        {/* Luggage Suggestion */}
+        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.22 }}>
+          <LuggageSuggestion weatherCategory={dest.weather_category} budget={dest.budget} tips={dest.luggage_tips || []} />
+        </motion.div>
+
+        {/* Sub-Places / Attractions within this destination */}
+        {subPlaces.length > 0 && (
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}>
+            <h2 className="flex items-center gap-2 text-2xl font-display font-bold text-foreground mb-5">
+              <Map className="w-6 h-6 text-primary" /> Places to Visit in {dest.name}
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {subPlaces.map((sp) => (
+                <SubPlaceCard key={sp.id} place={sp} />
+              ))}
+            </div>
+          </motion.div>
+        )}
+
         {/* Attractions */}
         {dest.attractions && dest.attractions.length > 0 && (
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}>
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
             <h2 className="flex items-center gap-2 text-2xl font-display font-bold text-foreground mb-5">
               <Landmark className="w-6 h-6 text-primary" /> Famous Attractions
             </h2>
@@ -161,7 +198,7 @@ const DestinationDetail = () => {
 
         {/* Cuisine */}
         {dest.cuisine && dest.cuisine.length > 0 && (
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}>
             <h2 className="flex items-center gap-2 text-2xl font-display font-bold text-foreground mb-5">
               <UtensilsCrossed className="w-6 h-6 text-accent" /> Local Cuisine
             </h2>
@@ -175,7 +212,7 @@ const DestinationDetail = () => {
 
         {/* Shopping */}
         {dest.shopping && dest.shopping.length > 0 && (
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}>
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
             <h2 className="flex items-center gap-2 text-2xl font-display font-bold text-foreground mb-5">
               <ShoppingBag className="w-6 h-6 text-secondary" /> Best Shopping Spots
             </h2>
@@ -191,7 +228,7 @@ const DestinationDetail = () => {
         )}
 
         {/* Best Time & Budget */}
-        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}
+        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45 }}
           className="grid grid-cols-1 md:grid-cols-2 gap-4"
         >
           <div className="flex items-start gap-4 p-6 rounded-2xl bg-secondary/5 border border-secondary/10">
@@ -212,7 +249,7 @@ const DestinationDetail = () => {
 
         {/* Tips */}
         {dest.tips && dest.tips.length > 0 && (
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45 }}>
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}>
             <h2 className="flex items-center gap-2 text-2xl font-display font-bold text-foreground mb-5">
               <Lightbulb className="w-6 h-6 text-primary" /> Travel Tips
             </h2>

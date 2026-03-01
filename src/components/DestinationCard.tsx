@@ -102,6 +102,16 @@ const DestinationCard = ({ destination, index, onClick }: DestinationCardProps) 
             <span>💨 {weather.windSpeed} km/h</span>
           </div>
         )}
+
+        <a
+          href={`https://www.google.com/maps/dir/?api=1&destination=${destination.lat},${destination.lon}&travelmode=driving`}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={(e) => e.stopPropagation()}
+          className="flex items-center justify-center gap-1.5 w-full mt-3 py-2.5 rounded-xl bg-primary/10 text-primary text-xs font-body font-bold hover:bg-primary/20 transition-colors"
+        >
+          <Navigation className="w-3.5 h-3.5" /> Get Directions
+        </a>
       </div>
     </motion.div>
   );
