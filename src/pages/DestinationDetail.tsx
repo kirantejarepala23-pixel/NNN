@@ -15,6 +15,12 @@ const DestinationDetail = () => {
   const { data: dest, isLoading } = useDestination(id || "");
   const { data: subPlaces = [] } = useSubPlaces(id || "");
   const { position } = useGeolocation();
+  const { data: weather } = useWeather(dest?.lat ?? 0, dest?.lon ?? 0);
+
+  const distance = position && dest ? getDistanceKm(position.lat, position.lon, dest.lat, dest.lon) : null;
+  const imageUrl = dest?.image && dest.image !== '/placeholder.svg'
+    ? dest.image
+    : `https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1200&h=600&fit=crop`;
 
   if (isLoading) {
     return (
@@ -40,12 +46,6 @@ const DestinationDetail = () => {
       </div>
     );
   }
-
-  const { data: weather } = useWeather(dest.lat, dest.lon);
-  const distance = position ? getDistanceKm(position.lat, position.lon, dest.lat, dest.lon) : null;
-  const imageUrl = dest.image && dest.image !== '/placeholder.svg'
-    ? dest.image
-    : `https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1200&h=600&fit=crop`;
 
   return (
     <div className="min-h-screen bg-background">
