@@ -8,6 +8,7 @@ import GoogleMapsButton from "@/components/GoogleMapsButton";
 import ConnectivityWarning from "@/components/ConnectivityWarning";
 import LuggageSuggestion from "@/components/LuggageSuggestion";
 import SubPlaceCard from "@/components/SubPlaceCard";
+import HeroCarousel from "@/components/HeroCarousel";
 
 const DestinationDetail = () => {
   const { id } = useParams<{ id: string }>();
@@ -18,9 +19,12 @@ const DestinationDetail = () => {
   const { data: weather } = useWeather(dest?.lat ?? 0, dest?.lon ?? 0);
 
   const distance = position && dest ? getDistanceKm(position.lat, position.lon, dest.lat, dest.lon) : null;
-  const imageUrl = dest?.image && dest.image !== '/placeholder.svg'
-    ? dest.image
-    : `https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1200&h=600&fit=crop`;
+  const fallbackImage = `https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1200&h=600&fit=crop`;
+  const heroImages = dest?.photos && dest.photos.length > 0
+    ? dest.photos
+    : dest?.image && dest.image !== '/placeholder.svg'
+      ? [dest.image]
+      : [fallbackImage];
 
   if (isLoading) {
     return (
@@ -51,15 +55,8 @@ const DestinationDetail = () => {
     <div className="min-h-screen bg-background">
       {/* Hero Image */}
       <div className="relative h-[55vh] md:h-[65vh] overflow-hidden">
-        <img
-          src={imageUrl}
-          alt={dest.name}
-          className="w-full h-full object-cover"
-          onError={(e) => {
-            (e.target as HTMLImageElement).src = `https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1200&h=600&fit=crop`;
-          }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
+        <HeroCarousel images={heroImages} alt={dest.name} />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent z-[2]" />
 
         <div className="absolute top-6 left-6 right-6 z-20 flex items-center justify-between">
           <button

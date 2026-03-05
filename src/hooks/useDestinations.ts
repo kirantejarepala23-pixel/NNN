@@ -27,6 +27,7 @@ export interface Destination {
   luggage_tips: string[];
   has_internet: boolean;
   connectivity_note: string;
+  photos: string[];
 }
 
 export interface SubPlace {
