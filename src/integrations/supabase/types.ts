@@ -33,6 +33,7 @@ export type Database = {
           lon: number
           luggage_tips: string[] | null
           name: string
+          photos: string[] | null
           region: string
           shopping: string[] | null
           state: string
@@ -57,6 +58,7 @@ export type Database = {
           lon?: number
           luggage_tips?: string[] | null
           name: string
+          photos?: string[] | null
           region?: string
           shopping?: string[] | null
           state: string
@@ -81,6 +83,7 @@ export type Database = {
           lon?: number
           luggage_tips?: string[] | null
           name?: string
+          photos?: string[] | null
           region?: string
           shopping?: string[] | null
           state?: string
