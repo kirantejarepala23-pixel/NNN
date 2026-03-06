@@ -72,7 +72,7 @@ const FilterBar = ({
       transition={{ delay: 0.2, duration: 0.5 }}
       className="container mx-auto px-4 py-8"
     >
-      <div className="bg-card rounded-3xl border border-border p-6 md:p-8 space-y-6" style={{ boxShadow: "var(--shadow-card)" }}>
+      <div className="glass-panel rounded-3xl border border-border p-6 md:p-8 space-y-6 rainbow-border" style={{ boxShadow: "var(--shadow-card)" }}>
         {/* Month Selector */}
         <div>
           <h3 className="flex items-center gap-2 text-xs uppercase tracking-widest text-muted-foreground font-body font-bold mb-3">
