@@ -10,6 +10,29 @@ import LuggageSuggestion from "@/components/LuggageSuggestion";
 import SubPlaceCard from "@/components/SubPlaceCard";
 import HeroCarousel from "@/components/HeroCarousel";
 
+// Category-based gradient backgrounds for destination detail pages
+const categoryGradients: Record<string, string> = {
+  Beach: "from-cyan-500/10 via-blue-400/8 to-teal-300/5",
+  Hill: "from-emerald-500/10 via-green-400/8 to-lime-300/5",
+  Heritage: "from-amber-500/10 via-orange-400/8 to-yellow-300/5",
+  Temple: "from-rose-500/10 via-pink-400/8 to-fuchsia-300/5",
+  Adventure: "from-violet-500/10 via-purple-400/8 to-indigo-300/5",
+  Wildlife: "from-lime-500/10 via-emerald-400/8 to-green-300/5",
+  Spiritual: "from-amber-400/10 via-yellow-300/8 to-orange-200/5",
+  Desert: "from-orange-500/10 via-amber-400/8 to-yellow-300/5",
+  Lake: "from-sky-500/10 via-cyan-400/8 to-blue-300/5",
+  General: "from-primary/10 via-accent/8 to-secondary/5",
+};
+
+const sectionColors = [
+  "from-rose-400/6 to-orange-300/4",
+  "from-sky-400/6 to-indigo-300/4",
+  "from-emerald-400/6 to-teal-300/4",
+  "from-violet-400/6 to-fuchsia-300/4",
+  "from-amber-400/6 to-yellow-300/4",
+  "from-cyan-400/6 to-blue-300/4",
+];
+
 const DestinationDetail = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
@@ -25,6 +48,8 @@ const DestinationDetail = () => {
     : dest?.image && dest.image !== '/placeholder.svg'
       ? [dest.image]
       : [fallbackImage];
+
+  const bgGradient = dest ? (categoryGradients[dest.category] || categoryGradients.General) : categoryGradients.General;
 
   if (isLoading) {
     return (
@@ -52,7 +77,14 @@ const DestinationDetail = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className={`min-h-screen bg-gradient-to-b ${bgGradient}`}>
+      {/* Floating color orbs */}
+      <div className="fixed inset-0 overflow-hidden pointer-events-none -z-10">
+        <div className="absolute top-1/4 left-10 w-96 h-96 rounded-full bg-primary/4 blur-3xl animate-float-orb" />
+        <div className="absolute top-1/2 right-10 w-72 h-72 rounded-full bg-accent/4 blur-3xl animate-float-orb" style={{ animationDelay: "4s" }} />
+        <div className="absolute bottom-1/4 left-1/3 w-80 h-80 rounded-full bg-secondary/4 blur-3xl animate-float-orb" style={{ animationDelay: "8s" }} />
+      </div>
+
       {/* Hero Image */}
       <div className="relative h-[55vh] md:h-[65vh] overflow-hidden">
         <HeroCarousel images={heroImages} alt={dest.name} />
@@ -61,14 +93,14 @@ const DestinationDetail = () => {
         <div className="absolute top-6 left-6 right-6 z-20 flex items-center justify-between">
           <button
             onClick={() => navigate("/")}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-card/90 backdrop-blur-md text-foreground font-body text-sm font-bold hover:bg-card transition-colors shadow-lg"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-2xl glass-panel text-foreground font-body text-sm font-bold hover:bg-card transition-colors shadow-lg rainbow-border"
           >
             <ArrowLeft className="w-4 h-4" /> Back
           </button>
 
           <div className="flex gap-2">
             {weather && (
-              <div className="flex items-center gap-3 bg-card/90 backdrop-blur-md rounded-2xl px-5 py-3 shadow-lg">
+              <div className="flex items-center gap-3 glass-panel rounded-2xl px-5 py-3 shadow-lg">
                 <span className="text-3xl">{weather.icon}</span>
                 <div>
                   <p className="text-xl font-display font-bold text-foreground">{weather.temperature}°C</p>
@@ -103,11 +135,12 @@ const DestinationDetail = () => {
           <GoogleMapsButton lat={dest.lat} lon={dest.lon} name={dest.name} variant="view" className="bg-secondary text-secondary-foreground" />
         </motion.div>
 
-        {/* Connectivity Warning */}
         <ConnectivityWarning hasInternet={dest.has_internet ?? true} connectivityNote={dest.connectivity_note || ""} />
 
         {/* Quick Badges */}
-        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="flex flex-wrap gap-2">
+        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
+          className={`flex flex-wrap gap-2 p-4 rounded-2xl bg-gradient-to-r ${sectionColors[0]}`}
+        >
           <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl text-sm font-body font-bold bg-primary/10 text-primary">
             ☀️ {dest.weather_category}
           </span>
@@ -127,24 +160,24 @@ const DestinationDetail = () => {
         {/* Weather Grid */}
         {weather && (
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}
-            className="grid grid-cols-2 md:grid-cols-4 gap-4"
+            className={`grid grid-cols-2 md:grid-cols-4 gap-4 p-4 rounded-3xl bg-gradient-to-r ${sectionColors[1]}`}
           >
             <div className="p-5 rounded-2xl bg-gradient-to-br from-primary/10 to-primary/5 border border-primary/10 text-center">
               <span className="text-4xl">{weather.icon}</span>
               <p className="text-2xl font-display font-bold text-foreground mt-2">{weather.temperature}°C</p>
               <p className="text-xs font-body text-muted-foreground">{weather.description}</p>
             </div>
-            <div className="p-5 rounded-2xl bg-card border border-border text-center">
+            <div className="p-5 rounded-2xl glass-panel border border-border text-center">
               <Droplets className="w-7 h-7 text-primary mx-auto" />
               <p className="text-xl font-display font-bold text-foreground mt-2">{weather.humidity}%</p>
               <p className="text-xs font-body text-muted-foreground">Humidity</p>
             </div>
-            <div className="p-5 rounded-2xl bg-card border border-border text-center">
+            <div className="p-5 rounded-2xl glass-panel border border-border text-center">
               <Wind className="w-7 h-7 text-primary mx-auto" />
               <p className="text-xl font-display font-bold text-foreground mt-2">{weather.windSpeed}</p>
               <p className="text-xs font-body text-muted-foreground">Wind km/h</p>
             </div>
-            <div className="p-5 rounded-2xl bg-card border border-border text-center">
+            <div className="p-5 rounded-2xl glass-panel border border-border text-center">
               <Thermometer className="w-7 h-7 text-primary mx-auto" />
               <p className="text-xl font-display font-bold text-foreground mt-2">{dest.weather_category}</p>
               <p className="text-xs font-body text-muted-foreground">Climate Zone</p>
@@ -162,9 +195,11 @@ const DestinationDetail = () => {
           <LuggageSuggestion weatherCategory={dest.weather_category} budget={dest.budget} tips={dest.luggage_tips || []} />
         </motion.div>
 
-        {/* Sub-Places / Attractions within this destination */}
+        {/* Sub-Places */}
         {subPlaces.length > 0 && (
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}>
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}
+            className={`p-6 rounded-3xl bg-gradient-to-r ${sectionColors[2]}`}
+          >
             <h2 className="flex items-center gap-2 text-2xl font-display font-bold text-foreground mb-5">
               <Map className="w-6 h-6 text-primary" /> Places to Visit in {dest.name}
             </h2>
@@ -178,13 +213,15 @@ const DestinationDetail = () => {
 
         {/* Attractions */}
         {dest.attractions && dest.attractions.length > 0 && (
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}
+            className={`p-6 rounded-3xl bg-gradient-to-r ${sectionColors[3]}`}
+          >
             <h2 className="flex items-center gap-2 text-2xl font-display font-bold text-foreground mb-5">
               <Landmark className="w-6 h-6 text-primary" /> Famous Attractions
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {dest.attractions.map((a, i) => (
-                <div key={a} className="flex items-center gap-3 p-4 rounded-2xl bg-card border border-border hover:border-primary/30 transition-colors">
+                <div key={a} className="flex items-center gap-3 p-4 rounded-2xl glass-panel border border-border hover:border-primary/30 transition-colors">
                   <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-primary/10 text-primary font-display font-bold text-sm">{i + 1}</span>
                   <span className="font-body text-foreground">{a}</span>
                 </div>
@@ -195,7 +232,9 @@ const DestinationDetail = () => {
 
         {/* Cuisine */}
         {dest.cuisine && dest.cuisine.length > 0 && (
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}>
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}
+            className={`p-6 rounded-3xl bg-gradient-to-r ${sectionColors[4]}`}
+          >
             <h2 className="flex items-center gap-2 text-2xl font-display font-bold text-foreground mb-5">
               <UtensilsCrossed className="w-6 h-6 text-accent" /> Local Cuisine
             </h2>
@@ -209,13 +248,15 @@ const DestinationDetail = () => {
 
         {/* Shopping */}
         {dest.shopping && dest.shopping.length > 0 && (
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}
+            className={`p-6 rounded-3xl bg-gradient-to-r ${sectionColors[5]}`}
+          >
             <h2 className="flex items-center gap-2 text-2xl font-display font-bold text-foreground mb-5">
               <ShoppingBag className="w-6 h-6 text-secondary" /> Best Shopping Spots
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {dest.shopping.map((s) => (
-                <div key={s} className="flex items-center gap-3 p-4 rounded-2xl bg-secondary/5 border border-secondary/10">
+                <div key={s} className="flex items-center gap-3 p-4 rounded-2xl glass-panel border border-secondary/10">
                   <ShoppingBag className="w-5 h-5 text-secondary flex-shrink-0" />
                   <span className="font-body text-foreground">{s}</span>
                 </div>
@@ -228,14 +269,14 @@ const DestinationDetail = () => {
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45 }}
           className="grid grid-cols-1 md:grid-cols-2 gap-4"
         >
-          <div className="flex items-start gap-4 p-6 rounded-2xl bg-secondary/5 border border-secondary/10">
+          <div className="flex items-start gap-4 p-6 rounded-2xl glass-panel border border-secondary/10">
             <Calendar className="w-6 h-6 text-secondary mt-0.5 flex-shrink-0" />
             <div>
               <h3 className="font-body font-bold text-foreground text-lg">Best Time to Visit</h3>
               <p className="text-sm font-body text-muted-foreground mt-1">{dest.best_time}</p>
             </div>
           </div>
-          <div className="flex items-start gap-4 p-6 rounded-2xl bg-primary/5 border border-primary/10">
+          <div className="flex items-start gap-4 p-6 rounded-2xl glass-panel border border-primary/10">
             <IndianRupee className="w-6 h-6 text-primary mt-0.5 flex-shrink-0" />
             <div>
               <h3 className="font-body font-bold text-foreground text-lg">Budget Range</h3>
@@ -252,7 +293,7 @@ const DestinationDetail = () => {
             </h2>
             <div className="space-y-3">
               {dest.tips.map((t, i) => (
-                <div key={i} className="flex items-start gap-3 p-4 rounded-2xl bg-muted/50">
+                <div key={i} className="flex items-start gap-3 p-4 rounded-2xl glass-panel">
                   <span className="flex items-center justify-center w-7 h-7 rounded-xl bg-primary/10 text-primary font-body font-bold text-xs flex-shrink-0 mt-0.5">{i + 1}</span>
                   <p className="text-sm font-body text-muted-foreground">{t}</p>
                 </div>
@@ -262,7 +303,7 @@ const DestinationDetail = () => {
         )}
       </div>
 
-      <footer className="border-t border-border py-10 mt-8 bg-card">
+      <footer className="border-t border-border py-10 mt-8 glass-panel">
         <div className="container mx-auto px-4 text-center">
           <p className="text-sm font-body text-muted-foreground">
             TourMate India — Smart Tourism Assistant · Live weather powered by Open-Meteo
