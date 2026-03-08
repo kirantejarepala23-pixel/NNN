@@ -9,6 +9,7 @@ import ConnectivityWarning from "@/components/ConnectivityWarning";
 import LuggageSuggestion from "@/components/LuggageSuggestion";
 import SubPlaceCard from "@/components/SubPlaceCard";
 import HeroCarousel from "@/components/HeroCarousel";
+import TravelBanner from "@/components/TravelBanner";
 
 // Category-based gradient backgrounds for destination detail pages
 const categoryGradients: Record<string, string> = {
@@ -188,6 +189,11 @@ const DestinationDetail = () => {
         {/* Description */}
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
           <p className="text-lg font-body text-foreground leading-relaxed">{dest.description}</p>
+        </motion.div>
+
+        {/* Travel Family Banner */}
+        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.21 }}>
+          <TravelBanner category={dest.category} />
         </motion.div>
 
         {/* Luggage Suggestion */}

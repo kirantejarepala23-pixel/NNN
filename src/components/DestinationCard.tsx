@@ -10,15 +10,29 @@ interface DestinationCardProps {
   onClick: () => void;
 }
 
+const categoryGlowMap: Record<string, string> = {
+  Beach: "card-glow-beach",
+  Hill: "card-glow-hill",
+  Heritage: "card-glow-heritage",
+  Temple: "card-glow-temple",
+  Adventure: "card-glow-adventure",
+  Wildlife: "card-glow-wildlife",
+  Spiritual: "card-glow-spiritual",
+  Desert: "card-glow-desert",
+  Lake: "card-glow-lake",
+  General: "card-glow-general",
+};
+
 const DestinationCard = ({ destination, index, onClick }: DestinationCardProps) => {
   const { data: weather } = useWeather(destination.lat, destination.lon);
   const { position } = useGeolocation();
   const distance = position ? getDistanceKm(position.lat, position.lon, destination.lat, destination.lon) : null;
 
-  // Generate Unsplash image for destination
   const imageUrl = destination.image && destination.image !== '/placeholder.svg'
     ? destination.image
     : `https://source.unsplash.com/600x400/?${encodeURIComponent(destination.name + ' India travel')}`;
+
+  const glowClass = categoryGlowMap[destination.category] || categoryGlowMap.General;
 
   return (
     <motion.div
@@ -26,7 +40,7 @@ const DestinationCard = ({ destination, index, onClick }: DestinationCardProps) 
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: Math.min(index * 0.03, 0.5), duration: 0.5 }}
       onClick={onClick}
-      className="group cursor-pointer rounded-3xl overflow-hidden border border-border bg-card transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 hover:border-primary/30"
+      className={`group cursor-pointer rounded-3xl overflow-hidden border bg-card transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 ${glowClass}`}
     >
       {/* Image */}
       <div className="relative h-52 overflow-hidden">
