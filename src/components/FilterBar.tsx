@@ -68,7 +68,11 @@ const FilterBar = ({
   setSelectedInterest,
   selectedMonth,
   setSelectedMonth,
+  selectedState,
+  setSelectedState,
 }: FilterBarProps) => {
+  const { data: states = [] } = useStates();
+
   return (
     <motion.section
       initial={{ opacity: 0, y: 20 }}
