@@ -161,6 +161,7 @@ const Index = () => {
                   setSelectedBudget(null);
                   setSelectedInterest(null);
                   setSelectedMonth(null);
+                  setSelectedState(null);
                   setSearchQuery("");
                 }}
                 className="px-6 py-3 rounded-2xl bg-primary text-primary-foreground font-body font-bold text-sm hover:opacity-90 transition-opacity"
