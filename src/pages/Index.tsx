@@ -119,11 +119,12 @@ const Index = () => {
             </div>
             {hasActiveFilters && (
               <button
-                onClick={() => {
+              onClick={() => {
                   setSelectedWeather(null);
                   setSelectedBudget(null);
                   setSelectedInterest(null);
                   setSelectedMonth(null);
+                  setSelectedState(null);
                   setSearchQuery("");
                 }}
                 className="px-5 py-2.5 rounded-2xl bg-destructive/10 text-destructive font-body font-bold text-sm hover:bg-destructive/20 transition-colors"
