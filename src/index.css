@@ -165,16 +165,16 @@
 }
 
 /* Category-specific card accent colors */
-.card-glow-beach { box-shadow: 0 4px 20px -4px hsl(195 80% 55% / 0.25); border-color: hsl(195 80% 55% / 0.3); }
-.card-glow-hill { box-shadow: 0 4px 20px -4px hsl(150 60% 40% / 0.25); border-color: hsl(150 60% 40% / 0.3); }
-.card-glow-heritage { box-shadow: 0 4px 20px -4px hsl(35 80% 50% / 0.25); border-color: hsl(35 80% 50% / 0.3); }
-.card-glow-temple { box-shadow: 0 4px 20px -4px hsl(350 70% 55% / 0.25); border-color: hsl(350 70% 55% / 0.3); }
-.card-glow-adventure { box-shadow: 0 4px 20px -4px hsl(270 65% 55% / 0.25); border-color: hsl(270 65% 55% / 0.3); }
-.card-glow-wildlife { box-shadow: 0 4px 20px -4px hsl(100 55% 40% / 0.25); border-color: hsl(100 55% 40% / 0.3); }
-.card-glow-spiritual { box-shadow: 0 4px 20px -4px hsl(40 85% 55% / 0.25); border-color: hsl(40 85% 55% / 0.3); }
-.card-glow-desert { box-shadow: 0 4px 20px -4px hsl(25 85% 50% / 0.25); border-color: hsl(25 85% 50% / 0.3); }
-.card-glow-lake { box-shadow: 0 4px 20px -4px hsl(210 75% 55% / 0.25); border-color: hsl(210 75% 55% / 0.3); }
-.card-glow-general { box-shadow: 0 4px 20px -4px hsl(30 85% 52% / 0.2); border-color: hsl(30 85% 52% / 0.2); }
+.card-glow-beach { box-shadow: 0 6px 30px -4px hsl(195 80% 55% / 0.35); border-color: hsl(195 80% 55% / 0.5); }
+.card-glow-hill { box-shadow: 0 6px 30px -4px hsl(150 60% 40% / 0.35); border-color: hsl(150 60% 40% / 0.5); }
+.card-glow-heritage { box-shadow: 0 6px 30px -4px hsl(35 80% 50% / 0.35); border-color: hsl(35 80% 50% / 0.5); }
+.card-glow-temple { box-shadow: 0 6px 30px -4px hsl(350 70% 55% / 0.35); border-color: hsl(350 70% 55% / 0.5); }
+.card-glow-adventure { box-shadow: 0 6px 30px -4px hsl(270 65% 55% / 0.35); border-color: hsl(270 65% 55% / 0.5); }
+.card-glow-wildlife { box-shadow: 0 6px 30px -4px hsl(100 55% 40% / 0.35); border-color: hsl(100 55% 40% / 0.5); }
+.card-glow-spiritual { box-shadow: 0 6px 30px -4px hsl(40 85% 55% / 0.35); border-color: hsl(40 85% 55% / 0.5); }
+.card-glow-desert { box-shadow: 0 6px 30px -4px hsl(25 85% 50% / 0.35); border-color: hsl(25 85% 50% / 0.5); }
+.card-glow-lake { box-shadow: 0 6px 30px -4px hsl(210 75% 55% / 0.35); border-color: hsl(210 75% 55% / 0.5); }
+.card-glow-general { box-shadow: 0 6px 30px -4px hsl(155 65% 38% / 0.3); border-color: hsl(155 65% 38% / 0.4); }
 
 /* Travel family banner animation */
 @keyframes walk-cycle {
