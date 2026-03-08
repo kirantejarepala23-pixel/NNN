@@ -14,6 +14,7 @@ const Index = () => {
   const [selectedBudget, setSelectedBudget] = useState<BudgetRange | null>(null);
   const [selectedInterest, setSelectedInterest] = useState<Interest | null>(null);
   const [selectedMonth, setSelectedMonth] = useState<number | null>(null);
+  const [selectedState, setSelectedState] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [showFilters, setShowFilters] = useState(true);
 
@@ -23,9 +24,10 @@ const Index = () => {
     interest: selectedInterest,
     month: selectedMonth,
     search: searchQuery || undefined,
+    state: selectedState,
   });
 
-  const hasActiveFilters = selectedWeather || selectedBudget || selectedInterest || selectedMonth || searchQuery;
+  const hasActiveFilters = selectedWeather || selectedBudget || selectedInterest || selectedMonth || searchQuery || selectedState;
 
   // Pick gradient based on active filter
   const sectionGradient = selectedWeather === "Hot" ? "bg-mesh-sunset"
@@ -98,6 +100,8 @@ const Index = () => {
                 setSelectedInterest={setSelectedInterest}
                 selectedMonth={selectedMonth}
                 setSelectedMonth={setSelectedMonth}
+                selectedState={selectedState}
+                setSelectedState={setSelectedState}
               />
             </motion.div>
           )}
@@ -116,11 +120,12 @@ const Index = () => {
             </div>
             {hasActiveFilters && (
               <button
-                onClick={() => {
+              onClick={() => {
                   setSelectedWeather(null);
                   setSelectedBudget(null);
                   setSelectedInterest(null);
                   setSelectedMonth(null);
+                  setSelectedState(null);
                   setSearchQuery("");
                 }}
                 className="px-5 py-2.5 rounded-2xl bg-destructive/10 text-destructive font-body font-bold text-sm hover:bg-destructive/20 transition-colors"
@@ -157,6 +162,7 @@ const Index = () => {
                   setSelectedBudget(null);
                   setSelectedInterest(null);
                   setSelectedMonth(null);
+                  setSelectedState(null);
                   setSearchQuery("");
                 }}
                 className="px-6 py-3 rounded-2xl bg-primary text-primary-foreground font-body font-bold text-sm hover:opacity-90 transition-opacity"
