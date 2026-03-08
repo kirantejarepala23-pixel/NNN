@@ -16,7 +16,7 @@ const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       {/* Single fixed family background visible everywhere */}
-      <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90vw] max-w-5xl opacity-[0.2] pointer-events-none z-0" aria-hidden="true">
+      <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[95vw] max-w-6xl opacity-[0.45] pointer-events-none z-0" aria-hidden="true">
         <img src={travelFamilyBg} alt="" className="w-full h-auto" />
       </div>
       <Toaster />
