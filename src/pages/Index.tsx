@@ -99,6 +99,8 @@ const Index = () => {
                 setSelectedInterest={setSelectedInterest}
                 selectedMonth={selectedMonth}
                 setSelectedMonth={setSelectedMonth}
+                selectedState={selectedState}
+                setSelectedState={setSelectedState}
               />
             </motion.div>
           )}
