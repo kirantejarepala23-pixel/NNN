@@ -23,9 +23,10 @@ const Index = () => {
     interest: selectedInterest,
     month: selectedMonth,
     search: searchQuery || undefined,
+    state: selectedState,
   });
 
-  const hasActiveFilters = selectedWeather || selectedBudget || selectedInterest || selectedMonth || searchQuery;
+  const hasActiveFilters = selectedWeather || selectedBudget || selectedInterest || selectedMonth || searchQuery || selectedState;
 
   // Pick gradient based on active filter
   const sectionGradient = selectedWeather === "Hot" ? "bg-mesh-sunset"
