@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
-import { Sun, Snowflake, Cloud, Waves, Utensils, Landmark, Trees, Mountain, Calendar } from "lucide-react";
+import { Sun, Snowflake, Cloud, Waves, Utensils, Landmark, Trees, Mountain, Calendar, MapPin } from "lucide-react";
 import type { WeatherCategory, Interest, BudgetRange } from "@/hooks/useDestinations";
+import { useStates } from "@/hooks/useDestinations";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const MONTHS = [
   "Jan", "Feb", "Mar", "Apr", "May", "Jun",
