@@ -10,6 +10,7 @@ import LuggageSuggestion from "@/components/LuggageSuggestion";
 import SubPlaceCard from "@/components/SubPlaceCard";
 import HeroCarousel from "@/components/HeroCarousel";
 import TravelBanner from "@/components/TravelBanner";
+import FloatingDecorations from "@/components/FloatingDecorations";
 
 // Category-based gradient backgrounds for destination detail pages
 const categoryGradients: Record<string, string> = {
@@ -79,6 +80,9 @@ const DestinationDetail = () => {
 
   return (
     <div className={`min-h-screen bg-gradient-to-b ${bgGradient}`}>
+      {/* Floating decorative elements - butterflies, balloons, flowers per category */}
+      <FloatingDecorations category={dest.category} />
+
       {/* Floating color orbs */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none -z-10">
         <div className="absolute top-1/4 left-10 w-96 h-96 rounded-full bg-primary/4 blur-3xl animate-float-orb" />
