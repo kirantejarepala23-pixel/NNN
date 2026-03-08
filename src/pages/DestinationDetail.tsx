@@ -191,6 +191,11 @@ const DestinationDetail = () => {
           <p className="text-lg font-body text-foreground leading-relaxed">{dest.description}</p>
         </motion.div>
 
+        {/* Travel Family Banner */}
+        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.21 }}>
+          <TravelBanner category={dest.category} />
+        </motion.div>
+
         {/* Luggage Suggestion */}
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.22 }}>
           <LuggageSuggestion weatherCategory={dest.weather_category} budget={dest.budget} tips={dest.luggage_tips || []} />
