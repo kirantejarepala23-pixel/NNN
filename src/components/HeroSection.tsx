@@ -16,10 +16,6 @@ const HeroSection = () => {
       <div className="absolute top-20 -left-20 w-80 h-80 rounded-full bg-primary-foreground/10 blur-3xl animate-pulse" />
       <div className="absolute bottom-10 -right-20 w-96 h-96 rounded-full bg-primary-foreground/10 blur-3xl animate-pulse" style={{ animationDelay: "1s" }} />
 
-      {/* Family with rainbow behind TourMate title */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[80vw] max-w-3xl opacity-[0.2] pointer-events-none z-[1]" aria-hidden="true">
-        <img src={travelFamilyBg} alt="" className="w-full h-auto" />
-      </div>
 
       <div className="container relative z-10 mx-auto px-4 py-16 text-center">
         <motion.div
