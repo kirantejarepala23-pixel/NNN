@@ -9,6 +9,7 @@ import ConnectivityWarning from "@/components/ConnectivityWarning";
 import LuggageSuggestion from "@/components/LuggageSuggestion";
 import SubPlaceCard from "@/components/SubPlaceCard";
 import HeroCarousel from "@/components/HeroCarousel";
+import TravelBanner from "@/components/TravelBanner";
 
 // Category-based gradient backgrounds for destination detail pages
 const categoryGradients: Record<string, string> = {
