@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Search, SlidersHorizontal, X } from "lucide-react";
-import travelFamilyBg from "@/assets/travel-family-bg.png";
+
 import { motion, AnimatePresence } from "framer-motion";
 import HeroSection from "@/components/HeroSection";
 import FilterBar from "@/components/FilterBar";
@@ -40,10 +40,6 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background relative">
-      {/* Travel family background illustration */}
-      <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90vw] max-w-5xl opacity-[0.25] pointer-events-none z-0" aria-hidden="true">
-        <img src={travelFamilyBg} alt="" className="w-full h-auto drop-shadow-lg" />
-      </div>
       <HeroSection />
 
       {/* Colorful floating orbs behind content */}
