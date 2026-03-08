@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { MapPin, Compass, Sparkles, Calendar } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import travelFamilyBg from "@/assets/travel-family-bg.png";
+
 
 const HeroSection = () => {
   const navigate = useNavigate();
