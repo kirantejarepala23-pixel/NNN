@@ -6,33 +6,33 @@
 
 @layer base {
   :root {
-    --background: 250 30% 97%;
-    --foreground: 240 20% 14%;
+    --background: 140 20% 97%;
+    --foreground: 150 25% 12%;
 
-    --card: 250 25% 99%;
-    --card-foreground: 240 20% 14%;
+    --card: 140 18% 99%;
+    --card-foreground: 150 25% 12%;
 
-    --popover: 250 25% 99%;
-    --popover-foreground: 240 20% 14%;
+    --popover: 140 18% 99%;
+    --popover-foreground: 150 25% 12%;
 
-    --primary: 262 72% 55%;
+    --primary: 155 65% 38%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 195 65% 42%;
+    --secondary: 42 80% 50%;
     --secondary-foreground: 0 0% 100%;
 
-    --muted: 250 18% 92%;
-    --muted-foreground: 240 10% 45%;
+    --muted: 140 15% 92%;
+    --muted-foreground: 150 10% 42%;
 
-    --accent: 330 65% 55%;
+    --accent: 35 85% 52%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 250 15% 88%;
-    --input: 250 15% 88%;
-    --ring: 262 72% 55%;
+    --border: 140 12% 87%;
+    --input: 140 12% 87%;
+    --ring: 155 65% 38%;
 
     --radius: 0.75rem;
 
