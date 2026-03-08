@@ -16,6 +16,7 @@ const Index = () => {
   const [selectedMonth, setSelectedMonth] = useState<number | null>(null);
   const [selectedState, setSelectedState] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
+  const [showFilters, setShowFilters] = useState(true);
 
   const { data: destinations = [], isLoading } = useDestinations({
     weather: selectedWeather,
