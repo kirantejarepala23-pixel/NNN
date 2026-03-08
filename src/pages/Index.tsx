@@ -41,7 +41,7 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background relative">
       {/* Travel family background illustration */}
-      <div className="fixed bottom-20 left-1/2 -translate-x-1/2 w-[95vw] max-w-6xl opacity-100 pointer-events-none z-[1]" aria-hidden="true">
+      <div className="fixed bottom-20 left-1/2 -translate-x-1/2 w-[95vw] max-w-6xl opacity-[0.25] pointer-events-none z-0" aria-hidden="true">
         <img src={travelFamilyBg} alt="" className="w-full h-auto drop-shadow-lg" />
       </div>
       <HeroSection />
