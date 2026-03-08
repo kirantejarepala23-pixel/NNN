@@ -9,7 +9,7 @@ const HeroSection = () => {
   return (
     <section className="relative overflow-hidden min-h-[70vh] flex items-center justify-center">
       {/* Animated Background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/80 via-accent/70 to-secondary/80" />
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/45 via-accent/35 to-secondary/45" />
       <div className="absolute inset-0 opacity-20">
         <div className="absolute top-0 left-0 w-full h-full bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSIyMCIgY3k9IjIwIiByPSIxIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4zIi8+PC9zdmc+')] bg-repeat" />
       </div>
