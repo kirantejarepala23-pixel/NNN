@@ -18,6 +18,8 @@ interface FilterBarProps {
   setSelectedInterest: (i: Interest | null) => void;
   selectedMonth: number | null;
   setSelectedMonth: (m: number | null) => void;
+  selectedState: string | null;
+  setSelectedState: (s: string | null) => void;
 }
 
 const weatherFilters: { label: WeatherCategory; icon: React.ReactNode }[] = [
