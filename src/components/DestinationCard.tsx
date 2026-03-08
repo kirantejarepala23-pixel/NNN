@@ -40,7 +40,7 @@ const DestinationCard = ({ destination, index, onClick }: DestinationCardProps) 
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: Math.min(index * 0.03, 0.5), duration: 0.5 }}
       onClick={onClick}
-      className={`group cursor-pointer rounded-3xl overflow-hidden border bg-card transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 ${glowClass}`}
+      className={`group cursor-pointer rounded-3xl overflow-hidden border-2 bg-card shadow-lg transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 relative z-10 ${glowClass}`}
     >
       {/* Image */}
       <div className="relative h-52 overflow-hidden">
