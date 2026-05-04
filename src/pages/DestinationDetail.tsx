@@ -11,6 +11,7 @@ import SubPlaceCard from "@/components/SubPlaceCard";
 import HeroCarousel from "@/components/HeroCarousel";
 import TravelBanner from "@/components/TravelBanner";
 import FloatingDecorations from "@/components/FloatingDecorations";
+import CurrencyConverter from "@/components/CurrencyConverter";
 
 // Category-based gradient backgrounds for destination detail pages
 const categoryGradients: Record<string, string> = {
