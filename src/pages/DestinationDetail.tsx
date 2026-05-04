@@ -143,6 +143,35 @@ const DestinationDetail = () => {
 
         <ConnectivityWarning hasInternet={dest.has_internet ?? true} connectivityNote={dest.connectivity_note || ""} />
 
+        {/* Ticket & Timings */}
+        {(dest.indian_fee || dest.foreigner_fee || dest.opening_time || dest.closing_time) && (
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
+            className="grid grid-cols-2 md:grid-cols-4 gap-3 p-4 rounded-3xl glass-panel border border-border"
+          >
+            <div className="text-center p-3 rounded-2xl bg-primary/5">
+              <p className="text-xs font-body text-muted-foreground">Indian Entry</p>
+              <p className="text-lg font-display font-bold text-foreground">{dest.indian_fee || "Free"}</p>
+            </div>
+            <div className="text-center p-3 rounded-2xl bg-accent/5">
+              <p className="text-xs font-body text-muted-foreground">Foreigner Entry</p>
+              <p className="text-lg font-display font-bold text-foreground">{dest.foreigner_fee || "Free"}</p>
+            </div>
+            <div className="text-center p-3 rounded-2xl bg-secondary/5">
+              <p className="text-xs font-body text-muted-foreground">Opens</p>
+              <p className="text-lg font-display font-bold text-foreground">{dest.opening_time || "—"}</p>
+            </div>
+            <div className="text-center p-3 rounded-2xl bg-muted">
+              <p className="text-xs font-body text-muted-foreground">Closes</p>
+              <p className="text-lg font-display font-bold text-foreground">{dest.closing_time || "—"}</p>
+            </div>
+          </motion.div>
+        )}
+
+        {/* Currency Converter for foreign tourists */}
+        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.18 }}>
+          <CurrencyConverter defaultInr={dest.budget === "Luxury" ? 60000 : dest.budget === "Mid-Range" ? 25000 : 10000} />
+        </motion.div>
+
         {/* Quick Badges */}
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
           className={`flex flex-wrap gap-2 p-4 rounded-2xl bg-gradient-to-r ${sectionColors[0]}`}
