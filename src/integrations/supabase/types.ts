@@ -21,18 +21,22 @@ export type Database = {
           best_time: string
           budget: string
           category: string
+          closing_time: string | null
           connectivity_note: string | null
           created_at: string
           cuisine: string[] | null
           description: string
+          foreigner_fee: string | null
           has_internet: boolean | null
           id: string
           image: string
+          indian_fee: string | null
           interests: string[] | null
           lat: number
           lon: number
           luggage_tips: string[] | null
           name: string
+          opening_time: string | null
           photos: string[] | null
           region: string
           shopping: string[] | null
@@ -46,18 +50,22 @@ export type Database = {
           best_time?: string
           budget?: string
           category?: string
+          closing_time?: string | null
           connectivity_note?: string | null
           created_at?: string
           cuisine?: string[] | null
           description?: string
+          foreigner_fee?: string | null
           has_internet?: boolean | null
           id?: string
           image?: string
+          indian_fee?: string | null
           interests?: string[] | null
           lat?: number
           lon?: number
           luggage_tips?: string[] | null
           name: string
+          opening_time?: string | null
           photos?: string[] | null
           region?: string
           shopping?: string[] | null
@@ -71,18 +79,22 @@ export type Database = {
           best_time?: string
           budget?: string
           category?: string
+          closing_time?: string | null
           connectivity_note?: string | null
           created_at?: string
           cuisine?: string[] | null
           description?: string
+          foreigner_fee?: string | null
           has_internet?: boolean | null
           id?: string
           image?: string
+          indian_fee?: string | null
           interests?: string[] | null
           lat?: number
           lon?: number
           luggage_tips?: string[] | null
           name?: string
+          opening_time?: string | null
           photos?: string[] | null
           region?: string
           shopping?: string[] | null
@@ -94,41 +106,53 @@ export type Database = {
       }
       sub_places: {
         Row: {
+          closing_time: string | null
           created_at: string
           description: string
           destination_id: string
           entry_fee: string | null
+          foreigner_fee: string | null
           id: string
           image: string
+          indian_fee: string | null
           lat: number
           lon: number
           name: string
+          opening_time: string | null
           rating: number | null
           timings: string | null
         }
         Insert: {
+          closing_time?: string | null
           created_at?: string
           description?: string
           destination_id: string
           entry_fee?: string | null
+          foreigner_fee?: string | null
           id?: string
           image?: string
+          indian_fee?: string | null
           lat?: number
           lon?: number
           name: string
+          opening_time?: string | null
           rating?: number | null
           timings?: string | null
         }
         Update: {
+          closing_time?: string | null
           created_at?: string
           description?: string
           destination_id?: string
           entry_fee?: string | null
+          foreigner_fee?: string | null
           id?: string
           image?: string
+          indian_fee?: string | null
           lat?: number
           lon?: number
           name?: string
+          opening_time?: string | null
           rating?: number | null
           timings?: string | null
         }

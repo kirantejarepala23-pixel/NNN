@@ -28,6 +28,10 @@ export interface Destination {
   has_internet: boolean;
   connectivity_note: string;
   photos: string[];
+  indian_fee?: string;
+  foreigner_fee?: string;
+  opening_time?: string;
+  closing_time?: string;
 }
 
 export interface SubPlace {
@@ -41,6 +45,10 @@ export interface SubPlace {
   entry_fee: string;
   timings: string;
   rating: number;
+  indian_fee?: string;
+  foreigner_fee?: string;
+  opening_time?: string;
+  closing_time?: string;
 }
 
 interface Filters {
