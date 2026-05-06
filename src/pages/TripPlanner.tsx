@@ -1,190 +1,211 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
-import { ArrowLeft, Calendar, Compass, Sparkles } from "lucide-react";
+import { Calculator, TrendingUp, Hotel, Bus, UtensilsCrossed, Camera, Package, Sparkles } from "lucide-react";
+import NavBar from "@/components/NavBar";
 import DestinationCard from "@/components/DestinationCard";
-import GroupBudgetPlanner from "@/components/GroupBudgetPlanner";
+import { useNavigate } from "react-router-dom";
 import { useDestinations, type WeatherCategory, type Interest, type BudgetRange } from "@/hooks/useDestinations";
 
+const REGIONS = ["All Regions", "North", "South", "East", "West", "Northeast", "Central"];
+
 const MONTHS = [
-  { name: "January", short: "Jan", emoji: "❄️" },
-  { name: "February", short: "Feb", emoji: "🌸" },
-  { name: "March", short: "Mar", emoji: "🌷" },
-  { name: "April", short: "Apr", emoji: "☀️" },
-  { name: "May", short: "May", emoji: "🔥" },
-  { name: "June", short: "Jun", emoji: "🌧️" },
-  { name: "July", short: "Jul", emoji: "⛈️" },
-  { name: "August", short: "Aug", emoji: "🌦️" },
-  { name: "September", short: "Sep", emoji: "🍂" },
-  { name: "October", short: "Oct", emoji: "🎃" },
-  { name: "November", short: "Nov", emoji: "🍁" },
-  { name: "December", short: "Dec", emoji: "🎄" },
+  { name: "January", emoji: "❄️", weather: "Cold" as WeatherCategory },
+  { name: "February", emoji: "🌸", weather: "Cold" as WeatherCategory },
+  { name: "March", emoji: "🌷", weather: "Moderate" as WeatherCategory },
+  { name: "April", emoji: "☀️", weather: "Hot" as WeatherCategory },
+  { name: "May", emoji: "🔥", weather: "Hot" as WeatherCategory },
+  { name: "June", emoji: "🌧️", weather: "Hot" as WeatherCategory },
+  { name: "July", emoji: "⛈️", weather: "Coastal" as WeatherCategory },
+  { name: "August", emoji: "🌦️", weather: "Coastal" as WeatherCategory },
+  { name: "September", emoji: "🍂", weather: "Moderate" as WeatherCategory },
+  { name: "October", emoji: "🎃", weather: "Moderate" as WeatherCategory },
+  { name: "November", emoji: "🍁", weather: "Cold" as WeatherCategory },
+  { name: "December", emoji: "🎄", weather: "Cold" as WeatherCategory },
+];
+
+const SPLIT = [
+  { key: "Accommodation", pct: 0.35, icon: Hotel, color: "bg-blue-500" },
+  { key: "Transport", pct: 0.25, icon: Bus, color: "bg-orange-500" },
+  { key: "Food & Dining", pct: 0.20, icon: UtensilsCrossed, color: "bg-emerald-500" },
+  { key: "Activities & Entry", pct: 0.15, icon: Camera, color: "bg-violet-500" },
+  { key: "Miscellaneous", pct: 0.05, icon: Package, color: "bg-slate-500" },
 ];
 
 const TripPlanner = () => {
   const navigate = useNavigate();
+  const [budget, setBudget] = useState(20000);
+  const [travelers, setTravelers] = useState(2);
+  const [days, setDays] = useState(5);
+  const [region, setRegion] = useState("All Regions");
   const [selectedMonth, setSelectedMonth] = useState<number | null>(null);
-  const [selectedWeather, setSelectedWeather] = useState<WeatherCategory | null>(null);
   const [selectedInterest, setSelectedInterest] = useState<Interest | null>(null);
-  const [selectedBudget, setSelectedBudget] = useState<BudgetRange | null>(null);
+
+  const inferredBudgetTier: BudgetRange = budget < 30000 ? "Budget" : budget < 80000 ? "Mid-Range" : "Luxury";
+  const monthData = selectedMonth ? MONTHS[selectedMonth - 1] : null;
 
   const { data: recommendations = [], isLoading } = useDestinations({
     month: selectedMonth,
-    weather: selectedWeather,
+    weather: monthData?.weather || null,
     interest: selectedInterest,
-    budget: selectedBudget,
+    budget: inferredBudgetTier,
   });
 
-  const showResults = selectedMonth !== null;
+  const breakdown = useMemo(() => SPLIT.map((s) => ({ ...s, value: Math.round(budget * s.pct) })), [budget]);
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
-      <div className="bg-gradient-to-br from-secondary via-primary to-accent text-primary-foreground">
-        <div className="container mx-auto px-4 py-8">
-          <button
-            onClick={() => navigate("/")}
-            className="flex items-center gap-2 text-primary-foreground/80 hover:text-primary-foreground font-body text-sm font-bold mb-6 transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4" /> Back to Explore
-          </button>
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            <div className="flex items-center gap-3 mb-4">
-              <Sparkles className="w-8 h-8" />
-              <h1 className="text-4xl md:text-5xl font-display font-bold">Trip Planner</h1>
-            </div>
-            <p className="text-lg font-body text-primary-foreground/80 max-w-2xl">
-              Tell us when you want to travel, your group size, and what you love — we'll recommend the perfect destinations across India.
-            </p>
-          </motion.div>
+      <NavBar />
+
+      <div className="container mx-auto px-4 py-10 max-w-6xl space-y-8">
+        <div>
+          <h1 className="text-3xl md:text-4xl font-bold text-foreground">Budget Planner</h1>
+          <p className="text-muted-foreground mt-1">Calculate your travel budget and discover destinations within your range.</p>
         </div>
-      </div>
 
-      <div className="container mx-auto px-4 py-10 max-w-6xl space-y-10">
-        {/* Group Budget Planner */}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-          <GroupBudgetPlanner />
-        </motion.div>
+        <div className="grid lg:grid-cols-2 gap-6">
+          <div className="rounded-2xl bg-card border border-border p-6 shadow-sm space-y-6">
+            <h2 className="flex items-center gap-2 text-xl font-bold">
+              <Calculator className="w-5 h-5 text-primary" /> Trip Details
+            </h2>
 
-        {/* Month Selection */}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
-          <h2 className="flex items-center gap-2 text-2xl font-display font-bold text-foreground mb-6">
-            <Calendar className="w-6 h-6 text-primary" />
-            <span>When are you planning to travel?</span>
+            <div>
+              <p className="font-semibold">Total Budget: <span className="text-primary">₹{budget.toLocaleString()}</span></p>
+              <input
+                type="range" min={5000} max={200000} step={1000}
+                value={budget} onChange={(e) => setBudget(Number(e.target.value))}
+                className="w-full mt-3 accent-primary"
+              />
+              <div className="flex justify-between text-xs text-muted-foreground mt-1">
+                <span>₹5K</span><span>₹2L</span>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <p className="text-sm font-semibold mb-2">Number of Travelers</p>
+                <div className="flex items-center rounded-xl border border-border overflow-hidden">
+                  <button onClick={() => setTravelers(Math.max(1, travelers - 1))} className="px-4 py-2.5 hover:bg-muted">−</button>
+                  <span className="flex-1 text-center font-bold">{travelers}</span>
+                  <button onClick={() => setTravelers(travelers + 1)} className="px-4 py-2.5 hover:bg-muted">+</button>
+                </div>
+              </div>
+              <div>
+                <p className="text-sm font-semibold mb-2">Number of Days</p>
+                <div className="flex items-center rounded-xl border border-border overflow-hidden">
+                  <button onClick={() => setDays(Math.max(1, days - 1))} className="px-4 py-2.5 hover:bg-muted">−</button>
+                  <span className="flex-1 text-center font-bold">{days}</span>
+                  <button onClick={() => setDays(days + 1)} className="px-4 py-2.5 hover:bg-muted">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <p className="text-sm font-semibold mb-2">Preferred Region</p>
+              <select value={region} onChange={(e) => setRegion(e.target.value)} className="w-full px-3 py-2.5 rounded-xl border border-border bg-card">
+                {REGIONS.map((r) => <option key={r}>{r}</option>)}
+              </select>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <div className="rounded-xl bg-orange-100 dark:bg-orange-950/30 p-4 text-center">
+                <p className="text-2xl font-bold text-primary">₹{Math.round(budget / days).toLocaleString()}</p>
+                <p className="text-xs text-muted-foreground">Per Day</p>
+              </div>
+              <div className="rounded-xl bg-blue-100 dark:bg-blue-950/30 p-4 text-center">
+                <p className="text-2xl font-bold text-blue-600">₹{Math.round(budget / travelers).toLocaleString()}</p>
+                <p className="text-xs text-muted-foreground">Per Person</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="rounded-2xl bg-card border border-border p-6 shadow-sm space-y-4">
+            <h2 className="flex items-center gap-2 text-xl font-bold">
+              <TrendingUp className="w-5 h-5 text-accent" /> Budget Breakdown
+            </h2>
+            {breakdown.map(({ key, pct, value, icon: Icon, color }) => (
+              <div key={key}>
+                <div className="flex items-center gap-3 mb-1.5">
+                  <div className={`w-9 h-9 rounded-lg ${color} flex items-center justify-center text-white`}>
+                    <Icon className="w-4 h-4" />
+                  </div>
+                  <span className="font-semibold flex-1">{key}</span>
+                  <span className="font-bold">₹{value.toLocaleString()} ({Math.round(pct * 100)}%)</span>
+                </div>
+                <div className="h-2 rounded-full bg-muted ml-12 overflow-hidden">
+                  <div className={`h-full ${color}`} style={{ width: `${pct * 100}%` }} />
+                </div>
+              </div>
+            ))}
+            <div className="rounded-xl bg-muted/40 p-4 mt-4">
+              <p className="text-xs text-muted-foreground">Total Budget</p>
+              <p className="text-3xl font-bold">₹{budget.toLocaleString()}</p>
+              <p className="text-xs text-muted-foreground">for {travelers} traveler{travelers > 1 ? "s" : ""} over {days} days</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Month-wise itinerary */}
+        <div className="rounded-2xl bg-card border border-border p-6 shadow-sm">
+          <h2 className="flex items-center gap-2 text-xl font-bold mb-2">
+            <Sparkles className="w-5 h-5 text-primary" /> Month-Wise Recommendations
           </h2>
+          <p className="text-sm text-muted-foreground mb-5">Pick your travel month to get a tailored itinerary based on weather, budget, and interests.</p>
+
           <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3">
             {MONTHS.map((m, i) => (
               <button
                 key={m.name}
-                onClick={() => setSelectedMonth(i + 1)}
-                className={`flex flex-col items-center gap-2 p-4 rounded-2xl border-2 transition-all duration-300 ${
+                onClick={() => setSelectedMonth(selectedMonth === i + 1 ? null : i + 1)}
+                className={`flex flex-col items-center gap-1.5 p-3 rounded-xl border-2 transition-all ${
                   selectedMonth === i + 1
-                    ? "bg-primary text-primary-foreground border-primary shadow-lg scale-105"
-                    : "bg-card text-foreground border-border hover:border-primary/40 hover:shadow-md"
+                    ? "bg-primary text-primary-foreground border-primary shadow-md"
+                    : "bg-card text-foreground border-border hover:border-primary/40"
                 }`}
               >
                 <span className="text-2xl">{m.emoji}</span>
-                <span className="font-body font-bold text-sm">{m.short}</span>
+                <span className="font-bold text-xs">{m.name.slice(0, 3)}</span>
               </button>
             ))}
           </div>
-        </motion.div>
 
-        {/* Preferences */}
-        {selectedMonth && (
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
-            <h2 className="flex items-center gap-2 text-2xl font-display font-bold text-foreground">
-              <Compass className="w-6 h-6 text-secondary" />
-              <span>Refine your preferences</span>
-              <span className="text-sm font-body text-muted-foreground font-normal ml-2">(optional)</span>
-            </h2>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="bg-card rounded-2xl border border-border p-5">
-                <h3 className="text-xs uppercase tracking-widest text-muted-foreground font-body font-bold mb-3">Weather</h3>
-                <div className="flex flex-wrap gap-2">
-                  {(["Hot", "Cold", "Moderate", "Coastal"] as WeatherCategory[]).map(w => (
-                    <button key={w} onClick={() => setSelectedWeather(selectedWeather === w ? null : w)}
-                      className={`px-3 py-2 rounded-xl text-xs font-body font-bold transition-all ${selectedWeather === w ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:text-foreground"}`}
-                    >{w}</button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="bg-card rounded-2xl border border-border p-5">
-                <h3 className="text-xs uppercase tracking-widest text-muted-foreground font-body font-bold mb-3">Interest</h3>
-                <div className="flex flex-wrap gap-2">
-                  {(["Food", "Heritage", "Nature", "Adventure"] as Interest[]).map(i => (
-                    <button key={i} onClick={() => setSelectedInterest(selectedInterest === i ? null : i)}
-                      className={`px-3 py-2 rounded-xl text-xs font-body font-bold transition-all ${selectedInterest === i ? "bg-accent text-accent-foreground" : "bg-muted text-muted-foreground hover:text-foreground"}`}
-                    >{i}</button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="bg-card rounded-2xl border border-border p-5">
-                <h3 className="text-xs uppercase tracking-widest text-muted-foreground font-body font-bold mb-3">Budget</h3>
-                <div className="flex flex-wrap gap-2">
-                  {(["Budget", "Mid-Range", "Luxury"] as BudgetRange[]).map(b => (
-                    <button key={b} onClick={() => setSelectedBudget(selectedBudget === b ? null : b)}
-                      className={`px-3 py-2 rounded-xl text-xs font-body font-bold transition-all ${selectedBudget === b ? "bg-secondary text-secondary-foreground" : "bg-muted text-muted-foreground hover:text-foreground"}`}
-                    >{b}</button>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        )}
-
-        {/* Results */}
-        {showResults && (
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            <div className="flex items-center justify-between mb-8">
-              <div>
-                <h2 className="text-3xl font-display font-bold text-foreground">
-                  {isLoading ? "Finding perfect places..." : `${recommendations.length} Recommended Destination${recommendations.length !== 1 ? "s" : ""}`}
-                </h2>
-                <p className="text-sm font-body text-muted-foreground mt-1">
-                  Best places to visit in {MONTHS[(selectedMonth || 1) - 1].name}
-                  {selectedWeather && ` · ${selectedWeather} weather`}
-                  {selectedInterest && ` · ${selectedInterest}`}
-                  {selectedBudget && ` · ${selectedBudget}`}
+          {selectedMonth && monthData && (
+            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-6 space-y-5">
+              <div className="rounded-xl bg-gradient-to-r from-primary/10 to-accent/10 p-5">
+                <p className="text-sm text-muted-foreground">Suggested itinerary for</p>
+                <p className="text-2xl font-bold">{monthData.name} • {monthData.weather} climate • {inferredBudgetTier} • ~₹{Math.round(budget / days).toLocaleString()}/day</p>
+                <p className="text-sm text-foreground/80 mt-2">
+                  Day 1: Arrival & local exploration ・ Day 2-{days - 1}: Sightseeing matched to your interests ・ Day {days}: Souvenir shopping & departure.
                 </p>
               </div>
-            </div>
 
-            {isLoading ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {Array.from({ length: 6 }).map((_, i) => (
-                  <div key={i} className="rounded-3xl border border-border bg-card overflow-hidden animate-pulse">
-                    <div className="h-52 bg-muted" />
-                    <div className="p-5 space-y-3">
-                      <div className="h-4 bg-muted rounded w-3/4" />
-                      <div className="h-3 bg-muted rounded" />
-                    </div>
-                  </div>
-                ))}
+              <div>
+                <p className="text-sm font-semibold mb-2">Refine by interest:</p>
+                <div className="flex flex-wrap gap-2">
+                  {(["Heritage", "Nature", "Adventure", "Food"] as Interest[]).map((i) => (
+                    <button
+                      key={i}
+                      onClick={() => setSelectedInterest(selectedInterest === i ? null : i)}
+                      className={`px-4 py-2 rounded-full text-sm font-semibold transition ${
+                        selectedInterest === i ? "bg-primary text-primary-foreground" : "bg-muted text-foreground/70 hover:bg-muted/70"
+                      }`}
+                    >
+                      {i}
+                    </button>
+                  ))}
+                </div>
               </div>
-            ) : recommendations.length === 0 ? (
-              <div className="text-center py-20 bg-card rounded-3xl border border-border">
-                <p className="text-6xl mb-4">🗺️</p>
-                <p className="text-xl font-display font-bold text-foreground mb-2">No matches found</p>
-                <p className="text-sm font-body text-muted-foreground">Try different preferences or pick another month</p>
+
+              <div>
+                <h3 className="text-lg font-bold mb-3">{isLoading ? "Loading..." : `${recommendations.length} matching destinations`}</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {recommendations.slice(0, 6).map((d, i) => (
+                    <DestinationCard key={d.id} destination={d} index={i} onClick={() => navigate(`/destination/${d.id}`)} />
+                  ))}
+                </div>
               </div>
-            ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {recommendations.map((dest, i) => (
-                  <DestinationCard
-                    key={dest.id}
-                    destination={dest}
-                    index={i}
-                    onClick={() => navigate(`/destination/${dest.id}`)}
-                  />
-                ))}
-              </div>
-            )}
-          </motion.div>
-        )}
+            </motion.div>
+          )}
+        </div>
       </div>
     </div>
   );

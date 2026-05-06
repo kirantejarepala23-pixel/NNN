@@ -12,6 +12,7 @@ import HeroCarousel from "@/components/HeroCarousel";
 import TravelBanner from "@/components/TravelBanner";
 import FloatingDecorations from "@/components/FloatingDecorations";
 import CurrencyConverter from "@/components/CurrencyConverter";
+import NavBar from "@/components/NavBar";
 
 // Category-based gradient backgrounds for destination detail pages
 const categoryGradients: Record<string, string> = {
@@ -81,6 +82,7 @@ const DestinationDetail = () => {
 
   return (
     <div className={`min-h-screen bg-gradient-to-b ${bgGradient}`}>
+      <NavBar />
       {/* Floating decorative elements - butterflies, balloons, flowers per category */}
       <FloatingDecorations category={dest.category} />
 
