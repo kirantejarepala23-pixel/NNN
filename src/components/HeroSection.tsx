@@ -1,88 +1,91 @@
 import { motion } from "framer-motion";
-import { MapPin, Compass, Sparkles, Calendar } from "lucide-react";
+import { MapPin, Search, Star, Compass } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-
+import { useState } from "react";
 
 const HeroSection = () => {
   const navigate = useNavigate();
+  const [q, setQ] = useState("");
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    navigate(`/explore${q ? `?q=${encodeURIComponent(q)}` : ""}`);
+  };
 
   return (
-    <section className="relative overflow-hidden min-h-[70vh] flex items-center justify-center">
-      {/* Animated Background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/45 via-accent/35 to-secondary/45" />
-      <div className="absolute inset-0 opacity-20">
-        <div className="absolute top-0 left-0 w-full h-full bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSIyMCIgY3k9IjIwIiByPSIxIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4zIi8+PC9zdmc+')] bg-repeat" />
+    <section className="relative overflow-hidden min-h-[88vh] flex items-center justify-center">
+      <div className="absolute inset-0">
+        <img
+          src="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=1920&h=1080&fit=crop"
+          alt="Taj Mahal"
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-foreground/55 via-foreground/45 to-foreground/65" />
       </div>
-      <div className="absolute top-20 -left-20 w-80 h-80 rounded-full bg-primary-foreground/10 blur-3xl animate-pulse" />
-      <div className="absolute bottom-10 -right-20 w-96 h-96 rounded-full bg-primary-foreground/10 blur-3xl animate-pulse" style={{ animationDelay: "1s" }} />
 
+      <div className="container relative z-10 mx-auto px-4 py-16 text-center text-primary-foreground">
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+          <div className="inline-flex items-center gap-2 rounded-full bg-foreground/40 backdrop-blur-md px-5 py-2 mb-8 border border-primary-foreground/20">
+            <Compass className="w-4 h-4 text-primary" />
+            <span className="text-sm font-semibold tracking-wide">Smart Travel Guidance System</span>
+          </div>
 
-      <div className="container relative z-10 mx-auto px-4 py-16 text-center">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-        >
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="inline-flex items-center gap-2 rounded-full bg-primary-foreground/20 backdrop-blur-sm px-5 py-2.5 mb-8 border border-primary-foreground/20"
-          >
-            <Sparkles className="w-4 h-4 text-primary-foreground" />
-            <span className="text-sm font-semibold font-body text-primary-foreground tracking-wide uppercase">Smart Travel Intelligence</span>
-          </motion.div>
+          <div className="relative inline-block">
+            <div className="absolute -left-32 top-8 hidden lg:flex items-center gap-2 px-4 py-2 rounded-full bg-foreground/40 backdrop-blur-md border border-primary-foreground/20">
+              <Star className="w-4 h-4 text-accent fill-accent" />
+              <span className="text-xs font-semibold">Top Rated Experiences</span>
+            </div>
+            <div className="absolute -right-44 top-32 hidden lg:flex items-center gap-2 px-4 py-2 rounded-full bg-foreground/40 backdrop-blur-md border border-primary-foreground/20">
+              <MapPin className="w-4 h-4 text-primary" />
+              <span className="text-xs font-semibold">1500+ Destinations</span>
+            </div>
 
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold font-display text-primary-foreground leading-[0.9] mb-6 tracking-tight">
-            Tour<span className="italic">Mate</span>
-            <br />
-            <span className="text-primary-foreground/70 text-3xl md:text-5xl lg:text-6xl">India</span>
-          </h1>
+            <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold leading-[0.95] mb-6 tracking-tight">
+              Discover
+              <br />
+              <span className="text-primary">Incredible India</span>
+            </h1>
+          </div>
 
-          <p className="text-lg md:text-xl font-body text-primary-foreground/80 max-w-2xl mx-auto mb-10 leading-relaxed">
-            Your intelligent travel companion covering <strong className="text-primary-foreground">1500+ destinations</strong> across all states — 
-            with live weather, month-wise planning, budget filtering, and local insights.
+          <p className="text-lg md:text-xl text-primary-foreground/85 max-w-2xl mx-auto mb-10 leading-relaxed">
+            Plan your perfect trip with personalized recommendations based on budget, weather, and interests across
+            1500+ destinations.
           </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4"
+          <form
+            onSubmit={submit}
+            className="max-w-2xl mx-auto bg-card rounded-2xl shadow-2xl flex items-center gap-2 p-2"
           >
+            <div className="flex items-center gap-2 flex-1 px-4">
+              <Search className="w-5 h-5 text-muted-foreground flex-shrink-0" />
+              <input
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                placeholder="Search destinations, states, categories..."
+                className="flex-1 bg-transparent outline-none py-3 text-foreground placeholder:text-muted-foreground"
+              />
+            </div>
             <button
-              onClick={() => document.getElementById("destinations")?.scrollIntoView({ behavior: "smooth" })}
-              className="px-8 py-4 rounded-2xl bg-primary-foreground text-primary font-body font-bold text-lg hover:scale-105 transition-transform shadow-2xl"
+              type="submit"
+              className="px-6 py-3 rounded-xl bg-primary text-primary-foreground font-bold hover:opacity-90 transition-opacity"
             >
-              Explore Destinations
+              Explore
             </button>
-            <button
-              onClick={() => navigate("/plan")}
-              className="px-8 py-4 rounded-2xl bg-primary-foreground/10 backdrop-blur-sm border-2 border-primary-foreground/30 text-primary-foreground font-body font-bold text-lg hover:bg-primary-foreground/20 transition-all flex items-center gap-2"
-            >
-              <Calendar className="w-5 h-5" /> Plan My Trip
-            </button>
-          </motion.div>
+          </form>
 
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.8 }}
-            className="flex items-center justify-center gap-8 mt-12 text-primary-foreground/60 text-sm font-body"
-          >
-            <div className="flex items-center gap-2">
-              <MapPin className="w-4 h-4" />
-              <span>1500+ Places</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Compass className="w-4 h-4" />
-              <span>All 28 States + 8 UTs</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span>🌤️</span>
-              <span>Live Weather</span>
-            </div>
-          </motion.div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-10 max-w-3xl mx-auto">
+            {[
+              { v: "37+", l: "States Covered" },
+              { v: "1500+", l: "Destinations" },
+              { v: "8", l: "Categories" },
+              { v: "4.7", l: "Avg. Rating" },
+            ].map((s) => (
+              <div key={s.l} className="rounded-2xl bg-foreground/40 backdrop-blur-md border border-primary-foreground/15 px-5 py-4">
+                <p className="text-2xl md:text-3xl font-bold text-primary-foreground">{s.v}</p>
+                <p className="text-xs md:text-sm text-primary-foreground/75">{s.l}</p>
+              </div>
+            ))}
+          </div>
         </motion.div>
       </div>
     </section>
