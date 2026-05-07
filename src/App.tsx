@@ -21,6 +21,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <OfflineBanner />
+      <GlobalBackground />
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Home />} />
