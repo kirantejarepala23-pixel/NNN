@@ -166,16 +166,32 @@ const Explore = () => {
             <p className="text-sm text-muted-foreground">Try adjusting your filters</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {filtered.map((dest, i) => (
-              <DestinationCard
-                key={dest.id}
-                destination={dest}
-                index={i}
-                onClick={() => navigate(`/destination/${dest.id}`)}
-              />
-            ))}
-          </div>
+          <>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+              {filtered.slice(0, visibleCount).map((dest, i) => (
+                <DestinationCard
+                  key={dest.id}
+                  destination={dest}
+                  index={i}
+                  onClick={() => navigate(`/destination/${dest.id}`)}
+                />
+              ))}
+            </div>
+            {visibleCount < filtered.length && (
+              <div className="flex flex-col items-center gap-3 mt-10">
+                <p className="text-sm text-muted-foreground">
+                  Showing <span className="font-bold text-foreground">{visibleCount}</span> of{" "}
+                  <span className="font-bold text-foreground">{filtered.length}</span> destinations
+                </p>
+                <button
+                  onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+                  className="px-8 py-3 rounded-xl bg-primary text-primary-foreground font-bold hover:opacity-90 shadow-lg"
+                >
+                  Load more
+                </button>
+              </div>
+            )}
+          </>
         )}
       </div>
     </div>
