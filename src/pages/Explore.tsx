@@ -22,8 +22,13 @@ const Explore = () => {
   const [searchQuery, setSearchQuery] = useState(initialQuery);
   const [showFilters, setShowFilters] = useState(false);
   const [activeCat, setActiveCat] = useState("All");
+  const PAGE_SIZE = 48;
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   useEffect(() => { setSearchQuery(initialQuery); }, [initialQuery]);
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [selectedWeather, selectedBudget, selectedInterest, selectedMonth, selectedState, searchQuery, activeCat]);
 
   const { data: destinations = [], isLoading } = useDestinations({
     weather: selectedWeather,
