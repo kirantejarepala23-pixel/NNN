@@ -11,6 +11,7 @@ import Coverage from "./pages/Coverage";
 import CurrencyPage from "./pages/CurrencyPage";
 import NotFound from "./pages/NotFound";
 import OfflineBanner from "./components/OfflineBanner";
+import GlobalBackground from "./components/GlobalBackground";
 
 const queryClient = new QueryClient();
 
@@ -20,6 +21,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <OfflineBanner />
+      <GlobalBackground />
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Home />} />

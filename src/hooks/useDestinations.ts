@@ -64,21 +64,32 @@ export function useDestinations(filters: Filters = {}) {
   return useQuery({
     queryKey: ["destinations", filters],
     queryFn: async () => {
-      let query = supabase
-        .from("destinations")
-        .select("*")
-        .order("name");
+      const PAGE = 1000;
+      let all: Destination[] = [];
+      let from = 0;
+      // Paginate to fetch ALL destinations (Supabase default cap is 1000)
+      while (true) {
+        let query = supabase
+          .from("destinations")
+          .select("*")
+          .order("name")
+          .range(from, from + PAGE - 1);
 
-      if (filters.weather) query = query.eq("weather_category", filters.weather);
-      if (filters.budget) query = query.eq("budget", filters.budget);
-      if (filters.interest) query = query.contains("interests", [filters.interest]);
-      if (filters.month) query = query.contains("best_months", [filters.month]);
-      if (filters.search) query = query.or(`name.ilike.%${filters.search}%,state.ilike.%${filters.search}%`);
-      if (filters.state) query = query.eq("state", filters.state);
+        if (filters.weather) query = query.eq("weather_category", filters.weather);
+        if (filters.budget) query = query.eq("budget", filters.budget);
+        if (filters.interest) query = query.contains("interests", [filters.interest]);
+        if (filters.month) query = query.contains("best_months", [filters.month]);
+        if (filters.search) query = query.or(`name.ilike.%${filters.search}%,state.ilike.%${filters.search}%`);
+        if (filters.state) query = query.eq("state", filters.state);
 
-      const { data, error } = await query;
-      if (error) throw error;
-      return (data || []) as Destination[];
+        const { data, error } = await query;
+        if (error) throw error;
+        const batch = (data || []) as Destination[];
+        all = all.concat(batch);
+        if (batch.length < PAGE) break;
+        from += PAGE;
+      }
+      return all;
     },
     staleTime: 5 * 60 * 1000,
   });
