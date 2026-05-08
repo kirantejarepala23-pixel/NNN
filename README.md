@@ -1,73 +1,79 @@
-# Welcome to your Lovable project
+# TourMate India — Smart Travel Guide
 
-## Project info
+An intelligent travel decision support system and tourism assistant designed to make exploring India seamless, organized, and deeply engaging. **TourMate India** offers live weather updates, dynamic budget filtering, cultural insights, and a comprehensive database of 200+ destinations spanning across all 28 Indian states.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+---
 
-## How can I edit this code?
+## 🌟 Key Features
 
-There are several ways of editing your application.
+- **200+ Curated Destinations**: Explore across all 28 Indian states with rich details, images, activities, and sub-places.
+- **Dynamic Budget Filtering**: Filter destinations in real-time based on your budget, travel style, and preferences.
+- **Live Weather Integration**: Plan your trips with real-time weather information, recommendations, and connectivity status warnings.
+- **Smart Directions & Navigation**: Get location-based routing, distance estimates, and detailed directions.
+- **Premium Responsive Interface**: Enjoy a custom, beautiful, and highly interactive user experience optimized for both mobile and desktop screens.
 
-**Use Lovable**
+---
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+## 🛠️ Tech Stack
 
-Changes made via Lovable will be committed automatically to this repo.
+- **Core**: React 18, TypeScript, Vite
+- **UI & Styling**: Tailwind CSS, shadcn-ui, Lucide React, Framer Motion
+- **Database & Backend**: Supabase (PostgreSQL)
+- **State Management & Data Fetching**: TanStack Query (React Query)
+- **Linting & Formatting**: ESLint, Prettier
 
-**Use your preferred IDE**
+---
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## 🚀 Getting Started
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+### Prerequisites
 
-Follow these steps:
+Make sure you have [Node.js](https://nodejs.org/) (v18.0.0 or higher) and `npm` installed.
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+### Installation
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/kirantejarepala23-pixel/india-travel-genie.git
+   cd india-travel-genie
+   ```
 
-# Step 3: Install the necessary dependencies.
-npm i
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+3. **Set up Environment Variables**:
+   Create a `.env` file in the root directory and add your Supabase credentials:
+   ```env
+   VITE_SUPABASE_URL=your-supabase-url
+   VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
+   ```
+
+4. **Start the local development server**:
+   ```bash
+   npm run dev
+   ```
+   *Your server will start on [http://localhost:8080/](http://localhost:8080/)*
+
+---
+
+## 📦 Production Build & Deployment
+
+To generate the optimized production bundle:
+
+```bash
+npm run build
 ```
 
-**Edit a file directly in GitHub**
+This will compile and optimize the assets into the `/dist` directory. The project is fully decoupled from third-party builders and is ready to be deployed to any major hosting platform of your choice:
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+- **Vercel**: Link your GitHub repository, specify the framework as **Vite**, and deploy instantly.
+- **Netlify**: Connect your repository and configure build settings to `npm run build` and directory to `dist`.
+- **GitHub Pages / AWS Amplify / Cloudflare Pages**: Standard static site deployment.
 
-**Use GitHub Codespaces**
+---
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## 📄 License
 
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+This project is licensed under the MIT License. Feel free to use, modify, and distribute as needed.
